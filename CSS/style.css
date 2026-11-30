@@ -847,3 +847,16 @@ html[data-theme="dark"] .homepage .time-for-you .time-for-you-closing { color: #
     -webkit-text-fill-color: CanvasText;
   }
 }
+
+/* Tutorial article and index */
+.page-tutorials { max-width: 48rem; padding-block: 0 2rem; }
+.page-tutorials .tutorial-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 1.5rem 3.25rem 0 0; }
+.page-tutorials .tutorial-nav a[aria-current="page"] { font-weight: 700; }
+.page-tutorials header { padding-top: 1.5rem; }
+.page-tutorials header h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; text-align: left; }
+.page-tutorials article h2 { margin-top: 2rem; }
+.page-tutorials article blockquote { margin-inline: 0; padding: .5rem 1rem; border-inline-start: 3px solid var(--color-accent); background: var(--color-card); }
+.page-tutorials article pre { max-width: 100%; padding: 1rem; overflow-x: auto; overflow-wrap: normal; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); }
+.page-tutorials .tutorial-store { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.page-tutorials .cta-button { max-width: 100%; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.page-tutorials a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
