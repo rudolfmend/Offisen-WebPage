@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Run History | Offisen User Guide</title>
-  <meta name="description" content="Read how each Offisen playback ended, open its details and decide when it is safe to use Retry.">
+  <meta name="description" content="See how recent Offisen playback sessions ended, open their details and decide when it is safe to use Retry.">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#38bdf8">
@@ -22,7 +22,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.offisen.app/guide/run-history/">
   <meta property="og:title" content="Run History | Offisen User Guide">
-  <meta property="og:description" content="See how each run ended and decide what to do next.">
+  <meta property="og:description" content="See how recent runs ended and decide what to do next.">
   <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
 </head>
 <body>
@@ -38,7 +38,7 @@
     <header>
       <p class="eyebrow">Offisen User Guide</p>
       <h1>Run History</h1>
-      <p class="subtitle">See how each run ended and decide what to do next.</p>
+      <p class="subtitle">See how recent runs ended and decide what to do next.</p>
     </header>
 
     <main id="main-content">
@@ -56,7 +56,7 @@
 
       <section class="support-summary" aria-labelledby="purpose-heading">
         <h2 id="purpose-heading">What it shows</h2>
-        <p>Run History lists each playback session with its sequence, start time, duration and result. Running the same sequence twice creates two entries.</p>
+        <p>In Offisen 1.0.11.0, Run History keeps the 50 most recent started playback sessions, newest start first. Each entry shows its sequence, start time, duration and result. An attempt that never starts creates no entry.</p>
       </section>
 
       <section aria-labelledby="open-heading">
@@ -79,7 +79,6 @@
             </tbody>
           </table>
         </div>
-        <p>A sequence that never started, for example because its target was not ready, creates no entry.</p>
         <p>Select <strong>Details</strong> to see available information about the run, such as the diagnostic code, correlation ID and failed step.</p>
       </section>
 
@@ -96,7 +95,7 @@
 
       <section aria-labelledby="retry-heading">
         <h2 id="retry-heading">Retry</h2>
-        <p><strong>Retry</strong> starts the sequence again as a new run, from the beginning, and adds a new entry. It does not continue the failed run or change its entry. <strong>Retry last failed</strong> does the same for the most recent failed run only, never an older one.</p>
+        <p><strong>Retry</strong> attempts to start the sequence again from the beginning. A new entry appears once playback starts. It does not continue the failed run or change its entry. <strong>Retry last failed</strong> does the same for the most recent failed run only, never an older one.</p>
         <p>Retry is available only if all of these are true:</p>
         <ul>
           <li>The run is <strong>Failed</strong> and is marked <strong>Retryable</strong>.</li>
