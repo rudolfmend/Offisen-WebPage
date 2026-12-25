@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Server-side diagnostics endpoint: stays on the server, never in the repository
+/api/
