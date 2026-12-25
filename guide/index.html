@@ -49,6 +49,7 @@
           <li><a href="#first-automation">Your first automation</a></li>
           <li><a href="#detailed-guides">Detailed guides</a></li>
           <li><a href="#sequences">Working with sequences</a></li>
+          <li><a href="#sequence-files">Sequence files and other computers</a></li>
           <li><a href="#playback">Playback and repeat</a></li>
           <li><a href="#compact-mode">Compact mode</a></li>
           <li><a href="#shortcuts">Keyboard shortcuts</a></li>
@@ -112,11 +113,48 @@
             <li>Use a name based on the task or result.</li>
             <li>Keep separate sequences for routines that start from different screens or applications.</li>
             <li>Test a sequence again after the target application receives a significant update.</li>
-            <li>Use <strong>File → Open sequences folder</strong> when you need direct access to your sequence files.</li>
+            <li>Use <strong>File → Open folder</strong> when you need direct access to your sequence files.</li>
           </ul>
         </div>
         <p>You can select, rename, duplicate, delete, and move sequences in the main window. Review the selected sequence before changing its playback options.</p>
         <p>To change the steps of a saved sequence, see <a href="/guide/editing-sequences/">Edit a sequence</a>. To combine sequences, see <a href="/guide/merging-sequences/">Merge sequences</a>.</p>
+      </section>
+
+      <section aria-labelledby="sequence-files-heading">
+        <h2 id="sequence-files-heading"><span id="sequence-files">Sequence files and other computers</span></h2>
+
+        <h3 id="not-saved">What a sequence does not save</h3>
+        <p>A sequence keeps its recorded steps, its text insertion mode, and its start condition and stop settings. It does not keep the state of the applications it works with. Before each run, prepare these yourself:</p>
+        <ul>
+          <li>the document, sheet, tab or dialog the steps need, including any unsaved content;</li>
+          <li>your sign-in to the application or website;</li>
+          <li>the text cursor, if the sequence types at the current cursor;</li>
+          <li>the scroll position and layout that were visible when you recorded.</li>
+        </ul>
+
+        <h3>Where sequences are stored</h3>
+        <p>Offisen saves each sequence as an <strong>.acseq</strong> file in one folder on your computer. Select <strong>File → Open folder</strong> to see the files, or right-click a sequence and select <strong>Show in folder</strong> to find its file. Before you make larger changes to a sequence you rely on, copy its file to another location.</p>
+        <div class="notice">
+          <strong>Review a file before you share it.</strong> An .acseq file can contain the text you typed while recording, including passwords, as well as window titles and names of controls. This content is not encrypted.
+        </div>
+
+        <h3>A sequence is missing from the list</h3>
+        <p>Offisen lists a sequence only if it can read its file. Check that the file is still in the sequences folder.</p>
+        <ul>
+          <li>If the main window shows <strong>Sequences this version of Offisen cannot open</strong>, read the reason next to the file name. A file saved by a newer version needs an Offisen update.</li>
+          <li>A badly damaged file may be left out of the list without a message. Replace it with a copy that works, or record the sequence again.</li>
+        </ul>
+
+        <h3 id="another-computer">Use a sequence on another computer</h3>
+        <p>Offisen must be installed on the other computer, with an active subscription.</p>
+        <ol>
+          <li>Copy the .acseq file from the sequences folder on the first computer.</li>
+          <li>On the other computer, select <strong>File → Open folder</strong> and paste the file there. Do not replace an existing file with the same name.</li>
+          <li>Restart Offisen. The sequence appears in the list.</li>
+          <li>Prepare the target application, use sample data and watch the first run with 1 repeat.</li>
+        </ol>
+        <p>A copied sequence is not guaranteed to work. Offisen looks for the recorded application, window and controls, so a different application version, display language, window title, layout or screen setup can stop playback. If that happens, record the sequence again on that computer.</p>
+        <p>Favorites, Run History and target check exceptions are stored separately and do not move with the file.</p>
       </section>
 
       <section aria-labelledby="playback-heading">
@@ -128,6 +166,7 @@
           <li><strong>Finite repeat:</strong> enter how many times the sequence should run.</li>
           <li><strong>Infinite repeat:</strong> choose the infinity option to continue until you stop playback.</li>
         </ul>
+        <p>Repeat options are not saved with the sequence. Each time you start Offisen, they return to <strong>1</strong> repeat with infinite repeat off. Check them before you press <strong>PLAY</strong>.</p>
 
         <h3 id="start-condition">Start condition</h3>
         <p>If <strong>Run only if target is ready</strong> is enabled, Offisen waits up to the selected number of seconds for the intended target. In Offisen 1.0.11.0, after a timeout during an interactive start, Offisen may ask you to confirm a window if an expected target was not found and there is a suitable open window for every missing target.</p>
