@@ -22,7 +22,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.offisen.app/support/codes/OFS-1503/">
   <meta property="og:title" content="OFS-1503: Keyboard focus could not be verified">
-  <meta property="og:description" content="Keyboard focus did not remain in the expected target window or control. No text or key input was sent.">
+  <meta property="og:description" content="Keyboard focus did not remain in the expected target window or control, so Offisen stopped playback. Part of the step's input may already have been sent.">
   <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
 </head>
 <body>
@@ -38,18 +38,21 @@
     <header>
       <span class="error-code">OFS-1503</span>
       <h1>Keyboard focus could not be verified</h1>
-      <p class="subtitle">Keyboard focus did not remain in the expected target window or control. No text or key input was sent.</p>
+      <p class="subtitle">Keyboard focus did not remain in the expected target window or control, so Offisen stopped playback. Part of the step's text or key input may already have been sent.</p>
     </header>
 
     <main id="main-content">
       <section class="support-summary" aria-labelledby="meaning-heading">
         <h2 id="meaning-heading">What this means</h2>
         <p>The target window may be visible, but Offisen could not confirm that the intended field or control had keyboard focus. Sending text without that confirmation could type into the wrong place.</p>
+        <p>Offisen checks this before a step starts and again before every character it types. If the check fails before the step starts, nothing from that step is sent. If keyboard focus moves to another window while a text step is being typed, Offisen stops playback at once: it does not bring the target back, does not type the rest of the text and does not repeat the step. In that case, the characters typed before the stop are already in the target window, and the character sent just before focus moved may have reached the window that took focus.</p>
+        <p>Pressing STOP or PAUSE in Offisen during typing is not treated as this error: STOP ends playback as stopped, and PAUSE pauses it as usual.</p>
       </section>
 
       <section class="support-action" aria-labelledby="action-heading">
         <h2 id="action-heading">What to do</h2>
         <ol>
+          <li>Check the target window and any window that took focus for unexpected or missing text, and correct it if needed.</li>
           <li>Bring the intended target window to the foreground.</li>
           <li>Click the exact input field or control that should receive the keyboard action.</li>
           <li>Close applications, overlays, clipboard tools, or IME switchers that may take focus.</li>
@@ -71,6 +74,12 @@
       <section aria-labelledby="example-heading">
         <h2 id="example-heading">Example</h2>
         <p>A sequence is ready to type into a form field, but a notification or another field receives focus. Offisen detects that mismatch and stops before typing.</p>
+        <p>A sequence is typing a long text when another application brings its own window to the front. Offisen notices at the next character, stops, and reports how many characters of the step had been sent. The target window holds the beginning of the text; the other window may have received one character.</p>
+      </section>
+
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Known limitation</h2>
+        <p>Windows delivers simulated keyboard input asynchronously. If another application takes focus at the moment a character is being sent, that character can reach the other window before Offisen can detect the change. Offisen cannot prevent this; it stops playback right after it and never reports the step as successful. In testing, at most one character reached the other window, but this is not guaranteed. A focus change that is reversed again faster than Offisen's per-character check may not be detected at all.</p>
       </section>
 
       <section aria-labelledby="details-heading">
@@ -84,9 +93,9 @@
               <tr><th scope="row">Layer</th><td>Activation and focus</td></tr>
               <tr><th scope="row">Phase</th><td>Playback</td></tr>
               <tr><th scope="row">Severity</th><td>Blocking error</td></tr>
-              <tr><th scope="row">Retryable</th><td>Yes</td></tr>
-              <tr><th scope="row">Privacy</th><td>Safe support context</td></tr>
-              <tr><th scope="row">Safety policy</th><td>Block before text or key input</td></tr>
+              <tr><th scope="row">Retryable</th><td>Yes when reported before a step starts; never automatically repeated after focus is lost while typing</td></tr>
+              <tr><th scope="row">Privacy</th><td>Safe support context (character counts and window handles, never the text)</td></tr>
+              <tr><th scope="row">Safety policy</th><td>Stop playback; never continue or repeat a text step after an unexpected focus loss</td></tr>
             </tbody>
           </table>
         </div>
