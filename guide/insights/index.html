@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Insights | Offisen User Guide</title>
+  <meta name="description" content="Turn on Offisen Insights, read the time saved, runs and success rate, and turn collection off or delete the statistics.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#38bdf8">
+
+  <link rel="canonical" href="https://www.offisen.app/guide/insights/">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <script src="/JS/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="/CSS/style.css?v=12">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.offisen.app/guide/insights/">
+  <meta property="og:title" content="Insights | Offisen User Guide">
+  <meta property="og:description" content="See how much time Offisen saves you and how reliably your automations run.">
+  <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <span id="theme-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <div class="container page-docs">
+    <a href="/guide/" class="back-link" aria-label="Go back to the User Guide">← User Guide</a>
+
+    <header>
+      <p class="eyebrow">Offisen User Guide</p>
+      <h1>Insights</h1>
+      <p class="subtitle">See how much time Offisen saves you and how reliably your automations run.</p>
+    </header>
+
+    <main id="main-content">
+      <nav class="docs-nav" aria-label="Guide chapters">
+        <strong>Guide chapters</strong>
+        <ul>
+          <li><a href="/guide/editing-sequences/">Edit a sequence</a></li>
+          <li><a href="/guide/merging-sequences/">Merge sequences</a></li>
+          <li><a href="/guide/text-insertion/">Text insertion</a></li>
+          <li><a href="/guide/attached-sequences/">Attached sequences</a></li>
+          <li><a href="/guide/run-history/">Run History</a></li>
+          <li><a href="/guide/planner/">Schedule</a></li>
+          <li><a href="/guide/workspaces/">Workspaces</a></li>
+          <li><a href="/guide/vault/">Vault</a></li>
+          <li><a href="/guide/ai-assistant/">AI assistant</a></li>
+          <li><a href="/guide/insights/" aria-current="page">Insights</a></li>
+          <li><a href="/guide/screenshot/">Screenshot</a></li>
+          <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
+        </ul>
+      </nav>
+
+      <section class="support-summary" aria-labelledby="what-it-is-for-heading">
+        <h2 id="what-it-is-for-heading">What it is for</h2>
+        <p>Insights helps you find out how much time Offisen saves you and how reliably your automations run. You can see which sequences you use most and whether one needs fixing.</p>
+        <p>The difference between the time a task takes you by hand and the time its playback takes is called <strong>estimated time saved</strong>. The statistics stay on your device.</p>
+      </section>
+
+      <section aria-labelledby="turn-it-on-heading">
+        <h2 id="turn-it-on-heading">Turn it on</h2>
+        <ol>
+          <li>Open <strong>Insights</strong> in the side panel.</li>
+          <li>Select <strong>Enable Insights</strong>.</li>
+          <li>Play one of your sequences. Its result appears when it finishes.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="what-you-see-heading">
+        <h2 id="what-you-see-heading">What you see</h2>
+        <p>Choose a period at the top: today, 7, 30 or 90 days.</p>
+        <div class="table-scroll" role="region" aria-label="What you see" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Value</th><th scope="col">What it means</th></tr></thead>
+            <tbody>
+              <tr><td>Estimated time saved</td><td>How much time successful runs saved you</td></tr>
+              <tr><td>Runs</td><td>How many times sequences were started</td></tr>
+              <tr><td>Success rate</td><td>The share of successful runs</td></tr>
+              <tr><td>Trend over time</td><td>Results day by day</td></tr>
+              <tr><td>Run outcomes</td><td>Successful, failed, stopped and interrupted runs</td></tr>
+              <tr><td>Most used automations</td><td>The ten sequences you start most often</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When there is enough data, Offisen also compares the period with the previous one.</p>
+      </section>
+
+      <section aria-labelledby="how-time-saved-is-calculated-heading">
+        <h2 id="how-time-saved-is-calculated-heading">How time saved is calculated</h2>
+        <p>While you record, Offisen measures how long the task takes you. It multiplies that time by the number of completed repeats and subtracts the actual playback time, including pauses.</p>
+        <p><strong>Example:</strong> A task takes you 2 minutes by hand. A sequence repeats it 10 times in 5 minutes. The estimated time saved is 15 minutes.</p>
+        <p>Only successful runs with a known manual time count. If the manual time is missing, you see a dash instead of a value. Runs you stopped and interrupted runs do not count towards the success rate.</p>
+        <p>A short 30-day summary is also in <strong>Settings → My account → My results</strong>.</p>
+      </section>
+
+      <section aria-labelledby="turn-it-off-or-delete-the-data-heading">
+        <h2 id="turn-it-off-or-delete-the-data-heading">Turn it off or delete the data</h2>
+        <p>Statistics are kept for 400 days. Manage them in <strong>Settings → Privacy and diagnostics → Insights</strong>:</p>
+        <ul>
+          <li><strong>Disable Insights</strong> stops recording new results.</li>
+          <li><strong>Delete Insights data</strong> permanently removes the statistics. Your sequences and <a href="/guide/run-history/">Run History</a> are kept.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="troubleshooting-heading">
+        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+        <div class="table-scroll" role="region" aria-label="Troubleshooting" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What to try</th></tr></thead>
+            <tbody>
+              <tr><td>Insights is empty</td><td>Check that it is on, then play a sequence.</td></tr>
+              <tr><td>There are no runs in the period</td><td>Choose a longer period or today.</td></tr>
+              <tr><td>A dash appears instead of time saved</td><td>The sequence has no measured manual time.</td></tr>
+              <tr><td>The period says Incomplete data</td><td>Insights was off for part of the period, or some results are missing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/guide/">User Guide</a> · <a href="/support/codes/">Diagnostic codes</a> · <a href="/">Offisen homepage</a> · <a href="/privacy-policy/">Privacy Policy</a></p>
+      <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="/JS/theme.js?v=2" defer></script>
+</body>
+</html>

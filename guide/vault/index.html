@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Vault | Offisen User Guide</title>
+  <meta name="description" content="Create an encrypted Offisen vault, store passwords, notes and files, protect the recovery key, and back up and restore your data.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#38bdf8">
+
+  <link rel="canonical" href="https://www.offisen.app/guide/vault/">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <script src="/JS/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="/CSS/style.css?v=12">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.offisen.app/guide/vault/">
+  <meta property="og:title" content="Vault | Offisen User Guide">
+  <meta property="og:description" content="Keep passwords, private notes and important files encrypted on your computer.">
+  <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <span id="theme-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <div class="container page-docs">
+    <a href="/guide/" class="back-link" aria-label="Go back to the User Guide">← User Guide</a>
+
+    <header>
+      <p class="eyebrow">Offisen User Guide</p>
+      <h1>Vault</h1>
+      <p class="subtitle">Keep passwords, private notes and important files encrypted on your computer.</p>
+    </header>
+
+    <main id="main-content">
+      <nav class="docs-nav" aria-label="Guide chapters">
+        <strong>Guide chapters</strong>
+        <ul>
+          <li><a href="/guide/editing-sequences/">Edit a sequence</a></li>
+          <li><a href="/guide/merging-sequences/">Merge sequences</a></li>
+          <li><a href="/guide/text-insertion/">Text insertion</a></li>
+          <li><a href="/guide/attached-sequences/">Attached sequences</a></li>
+          <li><a href="/guide/run-history/">Run History</a></li>
+          <li><a href="/guide/planner/">Schedule</a></li>
+          <li><a href="/guide/workspaces/">Workspaces</a></li>
+          <li><a href="/guide/vault/" aria-current="page">Vault</a></li>
+          <li><a href="/guide/ai-assistant/">AI assistant</a></li>
+          <li><a href="/guide/insights/">Insights</a></li>
+          <li><a href="/guide/screenshot/">Screenshot</a></li>
+          <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
+        </ul>
+      </nav>
+
+      <section class="support-summary" aria-labelledby="what-it-is-for-heading">
+        <h2 id="what-it-is-for-heading">What it is for</h2>
+        <p>The vault helps you protect passwords, private notes and important files. It keeps them encrypted on your computer, so they do not have to sit in readable documents or on paper notes.</p>
+        <p>The encrypted file that holds this data is called a <strong>vault</strong>. You open it with a <strong>master password</strong>. In case you forget it, you can create a <strong>recovery key</strong>.</p>
+        <p>Open <strong>Vault</strong> in the side panel, or press <strong>Alt + 2</strong>. You need an active subscription to create a vault and change its contents. Your saved data stays accessible without one.</p>
+      </section>
+
+      <section aria-labelledby="create-a-vault-heading">
+        <h2 id="create-a-vault-heading">Create a vault</h2>
+        <ol>
+          <li>Select <strong>Create new vault</strong>.</li>
+          <li>Enter a name and check the folder. The default is <strong>Documents\Offisen\Vault</strong>. Select <strong>Next</strong>.</li>
+          <li>Enter the master password twice. It needs at least 15 characters, so a sentence or several random words work well.</li>
+          <li>Decide whether to create a recovery key, then select <strong>Create vault</strong>.</li>
+          <li>Write down the key shown and keep it away from the computer.</li>
+        </ol>
+        <p class="notice"><strong>Important:</strong> If you lose both the master password and the recovery key, nobody can recover your data, not even Offisen. Protect the recovery key like a password, because anyone who has it can open the vault.</p>
+      </section>
+
+      <section aria-labelledby="unlock-and-lock-heading">
+        <h2 id="unlock-and-lock-heading">Unlock and lock</h2>
+        <p>Choose a vault under <strong>Vaults</strong>, enter the master password and select <strong>Unlock</strong>. For a vault stored elsewhere, select <strong>Open another vault…</strong></p>
+        <p>Select <strong>Lock vault</strong> before you leave the computer. The vault also locks by itself:</p>
+        <ul>
+          <li>after the period of inactivity set in <strong>Vault settings</strong></li>
+          <li>when you go to another part of Offisen</li>
+          <li>when you close Offisen</li>
+        </ul>
+        <p>If you have unsaved changes, Offisen asks you to save or discard them first.</p>
+      </section>
+
+      <section aria-labelledby="passwords-and-notes-heading">
+        <h2 id="passwords-and-notes-heading">Passwords and notes</h2>
+        <ol>
+          <li>Under <strong>Passwords</strong>, select <strong>New login</strong>. Under <strong>Notes</strong>, select <strong>New secure note</strong>.</li>
+          <li>Enter a title and fill in the fields. <strong>Generate</strong> creates a strong password.</li>
+          <li>Use <strong>Add field</strong> for another detail, such as an account number.</li>
+          <li>Select <strong>Save</strong>.</li>
+        </ol>
+        <p><strong>Copy</strong> puts a value on the clipboard and clears it after 30 seconds. Other programs can read it until then, so copy it just before you paste it.</p>
+      </section>
+
+      <section aria-labelledby="files-heading">
+        <h2 id="files-heading">Files</h2>
+        <p>Under <strong>Files</strong>, select <strong>Add files</strong>. The vault stores an encrypted copy and the original stays where it was. If you no longer want an unencrypted original, check the copy and delete the original yourself.</p>
+        <div class="table-scroll" role="region" aria-label="Files" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">What you want to do</th><th scope="col">Option</th></tr></thead>
+            <tbody>
+              <tr><td>Change the name, category or notes</td><td>Select the file, edit the details and select Save</td></tr>
+              <tr><td>Replace a file with a newer version</td><td>Replace content</td></tr>
+              <tr><td>Use a file outside the vault</td><td>Export</td></tr>
+              <tr><td>Remove a file from the vault</td><td>Delete</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The vault does not protect an exported file. Anyone with access to its folder can read it. Delete it when you no longer need it.</p>
+        <h3>Extra Protection</h3>
+        <p>Give a particularly sensitive file its own second password with <strong>Add Extra Protection</strong>. The master password and the vault recovery key then cannot open it. While the file is locked, its name is hidden too.</p>
+        <p>You can create a separate recovery key for the file. If you lose both the second password and this key, nobody can open the file.</p>
+      </section>
+
+      <section aria-labelledby="back-up-and-restore-heading">
+        <h2 id="back-up-and-restore-heading">Back up and restore</h2>
+        <p>Make your first backup as soon as the vault holds your data, then add newer ones regularly.</p>
+        <ol>
+          <li>Open <strong>Files → Storage</strong>.</li>
+          <li>Select <strong>Create full encrypted vault backup</strong> and choose a folder, ideally on another drive.</li>
+          <li>Select <strong>Check backup integrity</strong>.</li>
+        </ol>
+        <p>Always keep the whole backup folder together. Turn on automatic backups in <strong>Vault settings → Backup and restore</strong>.</p>
+        <h3>Restore a backup</h3>
+        <ol>
+          <li>Open <strong>Files → Storage → Restore from backup</strong>.</li>
+          <li>Select the whole backup folder, then the folder to restore it to.</li>
+          <li>Open the restored vault with the password that was valid when the backup was made, and check its contents.</li>
+        </ol>
+        <p>Restoring creates a new vault. The original stays in place.</p>
+      </section>
+
+      <section aria-labelledby="change-the-password-or-recovery-key-heading">
+        <h2 id="change-the-password-or-recovery-key-heading">Change the password or recovery key</h2>
+        <p>In <strong>Vault settings</strong>, enter the current password and the new one twice, then select <strong>Change master password</strong>. You can create a new recovery key there too. Older backups still open with the old password or the old key.</p>
+        <p>If you forget the master password, select <strong>Use recovery key</strong> when unlocking.</p>
+      </section>
+
+      <section aria-labelledby="screen-capture-and-automation-heading">
+        <h2 id="screen-capture-and-automation-heading">Screen capture and automation</h2>
+        <p>In <strong>Settings → Vault and security</strong>, you can hide the vault window from ordinary screenshots and screen sharing. This cannot stop every capture method. While it is on, Windows Magnifier cannot show the window either.</p>
+        <p>Sequences are recorded and played only while the vault is locked. If you start one with the vault open, Offisen locks the vault first.</p>
+      </section>
+
+      <section aria-labelledby="export-without-encryption-heading">
+        <h2 id="export-without-encryption-heading">Export without encryption</h2>
+        <p>In <strong>Vault settings</strong>, you can save passwords and notes to a CSV or JSON file, for example to move to another program. Anyone who gets that file can read it, so use an encrypted backup for backing up.</p>
+      </section>
+
+      <section aria-labelledby="disk-space-heading">
+        <h2 id="disk-space-heading">Disk space</h2>
+        <p><strong>Files → Storage</strong> shows how much space the vault uses. If <strong>Free up space</strong> is available, it removes encrypted data that is no longer needed. <strong>Compact vault</strong> in Vault settings creates a new encrypted copy and keeps the original vault.</p>
+      </section>
+
+      <section aria-labelledby="troubleshooting-heading">
+        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+        <div class="table-scroll" role="region" aria-label="Troubleshooting" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What to try</th></tr></thead>
+            <tbody>
+              <tr><td>The password is not correct</td><td>Check Caps Lock and the keyboard language, or use the recovery key.</td></tr>
+              <tr><td>The vault was not found</td><td>Connect the drive it is stored on, or select Open another vault…</td></tr>
+              <tr><td>The vault cannot be unlocked</td><td>Stop recording or playback first.</td></tr>
+              <tr><td>Files cannot be added</td><td>Check your subscription and wait until the check of stored files finishes.</td></tr>
+              <tr><td>File data is missing after moving the vault</td><td>Move the vault file together with its data folder.</td></tr>
+              <tr><td>Stored files are damaged</td><td>Do not change the vault. Restore a backup to a new location.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/guide/">User Guide</a> · <a href="/support/codes/">Diagnostic codes</a> · <a href="/">Offisen homepage</a> · <a href="/privacy-policy/">Privacy Policy</a></p>
+      <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="/JS/theme.js?v=2" defer></script>
+</body>
+</html>

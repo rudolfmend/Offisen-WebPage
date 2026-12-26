@@ -50,6 +50,12 @@
           <li><a href="/guide/text-insertion/">Text insertion</a></li>
           <li><a href="/guide/attached-sequences/">Attached sequences</a></li>
           <li><a href="/guide/run-history/">Run History</a></li>
+          <li><a href="/guide/planner/">Schedule</a></li>
+          <li><a href="/guide/workspaces/">Workspaces</a></li>
+          <li><a href="/guide/vault/">Vault</a></li>
+          <li><a href="/guide/ai-assistant/">AI assistant</a></li>
+          <li><a href="/guide/insights/">Insights</a></li>
+          <li><a href="/guide/screenshot/">Screenshot</a></li>
           <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
         </ul>
       </nav>
@@ -62,7 +68,7 @@
       <section aria-labelledby="open-heading">
         <h2 id="open-heading">Open the editor</h2>
         <ol>
-          <li>In the main window, right-click the sequence.</li>
+          <li>In Automation, right-click the sequence.</li>
           <li>Choose <strong>Edit...</strong>.</li>
         </ol>
         <p>The <strong>Sequence Editor</strong> window opens with the steps of that sequence.</p>
@@ -77,7 +83,7 @@
             <tbody>
               <tr><td>A single step</td><td>One command, such as <strong>Click</strong>, <strong>Press a key</strong> or <strong>Wait</strong></td></tr>
               <tr><td><strong>Text entry: click and typing</strong></td><td>Clicks into a field with the keys and text that follow them</td></tr>
-              <tr><td><strong>Repeated block</strong></td><td>The steps of a recorded loop</td></tr>
+              <tr><td><strong>Repeated block</strong></td><td>Steps that run several times in a row</td></tr>
             </tbody>
           </table>
         </div>
@@ -98,10 +104,10 @@
       <section aria-labelledby="insert-heading">
         <h2 id="insert-heading">Insert a wait or a recording</h2>
         <h3>Insert a wait</h3>
-        <p>Select <strong>Insert wait</strong> on a card, enter the length and select <strong>Apply</strong>. The wait is added after that card.</p>
+        <p>Choose <strong>+ Insert → Insert wait</strong> on a card, enter the length and select <strong>Apply</strong>. The wait is added after that card.</p>
         <h3>Insert a recording</h3>
         <ol>
-          <li>Select <strong>Insert recording</strong> on a card, or <strong>Insert recording at the start</strong> above the steps.</li>
+          <li>Choose <strong>+ Insert → Insert recording</strong> on a card, or <strong>Insert recording at the start</strong> above the steps.</li>
           <li>Perform the new steps in the target application.</li>
           <li>Select <strong>Stop recording</strong> in the editor, or stop recording as usual.</li>
         </ol>
@@ -110,11 +116,14 @@
       </section>
 
       <section aria-labelledby="delete-move-heading">
-        <h2 id="delete-move-heading">Delete and move</h2>
+        <h2 id="delete-move-heading">Delete, duplicate and move</h2>
+        <p>These commands are in the <strong>⋯</strong> menu of each card.</p>
         <h3>Delete</h3>
         <p>Select <strong>Delete step</strong> or <strong>Delete group</strong>. The last remaining card cannot be deleted, because a sequence needs at least one step. Offisen asks for confirmation when the deletion changes which windows are checked before the run starts, for example when you delete a step that starts an application.</p>
+        <h3>Duplicate</h3>
+        <p><strong>Duplicate</strong> places a copy right after the original.</p>
         <h3>Move</h3>
-        <p>Select <strong>Move up</strong> or <strong>Move down</strong> to swap a card with its neighbour. Dragging is not available.</p>
+        <p>Select <strong>Move up</strong> or <strong>Move down</strong> to swap a card with its neighbour, or <strong>Move to…</strong> to choose another allowed place. Dragging is not available.</p>
         <ul>
           <li>The button is unavailable when the move would join steps that do not belong together, such as text moved directly after a click into another field.</li>
           <li>The editor warns you if the move changes which windows are checked before the run starts, or which text block uses the current text cursor.</li>
@@ -123,13 +132,25 @@
         <p>A merged sequence is divided into parts, shown as <strong>Part 1: name</strong>. Inserted steps belong to the part where you insert them. Part headers do not move, and a card cannot move into another part.</p>
       </section>
 
+      <section aria-labelledby="repeat-heading">
+        <h2 id="repeat-heading">Repeat some of the steps</h2>
+        <ol>
+          <li>On the first card to repeat, choose <strong>⋯ → Put in repeat</strong>.</li>
+          <li>Choose the <strong>Last step of the block</strong> and, if you like, name the block.</li>
+          <li>Enter the number of runs, from 1 to 9,999, and select <strong>Apply</strong>.</li>
+        </ol>
+        <p>The block repeats within every playback of the whole sequence. A block with 5 runs in a sequence played 3 times runs 15 times.</p>
+        <p>Use <strong>Change repeat</strong> to edit the name or count. <strong>Remove repeat, keep steps</strong> removes only the repeat, while <strong>Delete block with its steps</strong> removes everything in it. Blocks can be nested up to five levels. An attached sequence, or a step that starts an application, cannot be inside a block.</p>
+      </section>
+
       <section aria-labelledby="save-heading">
         <h2 id="save-heading">Undo, save and close</h2>
         <div class="table-scroll" role="region" aria-label="Editor commands" tabindex="0">
           <table class="details-table">
             <thead><tr><th scope="col">Command</th><th scope="col">Result</th></tr></thead>
             <tbody>
-              <tr><td><strong>Undo</strong></td><td>Reverses the last change. Select it again to go further back. The editor has no Redo.</td></tr>
+              <tr><td><strong>Undo</strong></td><td>Reverses the last change. Select it again to go further back. You can also press Ctrl+Z.</td></tr>
+              <tr><td><strong>Redo</strong></td><td>Brings back the change you undid. You can also press Ctrl+Y.</td></tr>
               <tr><td><strong>Save</strong></td><td>Writes the changes to this sequence and reports <strong>Saved.</strong></td></tr>
               <tr><td><strong>Save as new...</strong></td><td>Creates another sequence under a new name and leaves this file unchanged.</td></tr>
               <tr><td><strong>Close</strong></td><td>With unsaved changes, asks whether to <strong>Save</strong>, select <strong>Don't save</strong> to discard them, or cancel and keep editing.</td></tr>
