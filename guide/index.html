@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Offisen User Guide | Record, Save and Run Sequences</title>
-  <meta name="description" content="Learn how to record, save, run, repeat, pause and troubleshoot desktop automation sequences in Offisen for Windows.">
+  <title>Offisen User Guide | Set Up, Navigate and Automate</title>
+  <meta name="description" content="Learn how to install, navigate and personalize Offisen for Windows, manage your subscription, and record and play sequences safely.">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#38bdf8">
@@ -22,7 +22,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.offisen.app/guide/">
   <meta property="og:title" content="Offisen User Guide">
-  <meta property="og:description" content="A straightforward guide to recording and running reusable desktop automation sequences.">
+  <meta property="og:description" content="A straightforward guide to setting up Offisen and automating repeated work in Windows.">
   <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
 </head>
 <body>
@@ -38,91 +38,208 @@
     <header>
       <p class="eyebrow">Help and documentation</p>
       <h1>Offisen User Guide</h1>
-      <p class="subtitle">Learn the essentials: record a familiar task, save it as a sequence, and let Offisen run it again when you need it.</p>
+      <p class="subtitle">Install Offisen, find your way around, set it up the way you like, and let it repeat your routine tasks.</p>
     </header>
 
     <main id="main-content">
       <nav class="docs-nav" aria-label="Guide contents">
         <strong>In this guide</strong>
         <ul>
-          <li><a href="#before-you-start">Before you start</a></li>
-          <li><a href="#first-automation">Your first automation</a></li>
-          <li><a href="#detailed-guides">Detailed guides</a></li>
-          <li><a href="#sequences">Working with sequences</a></li>
-          <li><a href="#sequence-files">Sequence files and other computers</a></li>
-          <li><a href="#playback">Playback and repeat</a></li>
+          <li><a href="#getting-started">Get started</a></li>
+          <li><a href="#navigation">Find your way around</a></li>
+          <li><a href="#personalize">Personalize Offisen</a></li>
+          <li><a href="#shortcuts">Keyboard and accessibility</a></li>
+          <li><a href="#account">Account and subscription</a></li>
+          <li><a href="#first-automation">Record your first sequence</a></li>
+          <li><a href="#safe-recording">Record safely</a></li>
+          <li><a href="#playback">Play, pause and stop</a></li>
           <li><a href="#compact-mode">Compact mode</a></li>
-          <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#sequences">Edit and organize sequences</a></li>
+          <li><a href="#sequence-files">Sequence files and other computers</a></li>
           <li><a href="#function-keys">Function keys</a></li>
-          <li><a href="#safe-use">Using Offisen safely</a></li>
+          <li><a href="#detailed-guides">Detailed guides</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#optional-diagnostics-heading">Optional diagnostic summaries</a></li>
+          <li><a href="#closing">Close Offisen</a></li>
         </ul>
       </nav>
 
       <section aria-labelledby="what-is-offisen">
         <h2 id="what-is-offisen">What Offisen does</h2>
-        <p>Offisen helps you repeat routine work in Windows desktop applications. You perform a task while Offisen records the interaction, save the result as a sequence, and run that sequence again later.</p>
-        <p>You do not need to write a script. Offisen works with application windows and controls such as buttons, input fields, and dialogs.</p>
-        <div class="notice">
-          <strong>Start with a small, predictable task.</strong> A short routine with clear steps is the easiest way to create your first successful automation.
-        </div>
+        <p>Offisen is a Windows desktop application that brings tools for everyday office work into one window. This guide explains how to install it, move around in it, set it up, and automate a routine you repeat.</p>
       </section>
 
-      <section aria-labelledby="before-you-start-heading">
-        <h2 id="before-you-start-heading"><span id="before-you-start">Before you start</span></h2>
-        <p class="version-note">Offisen version 1.0.11.0 is available for Windows x64 through the Microsoft Store. A monthly Microsoft Store subscription is required to record or play sequences.</p>
+      <section aria-labelledby="getting-started-heading">
+        <h2 id="getting-started-heading"><span id="getting-started">Get started</span></h2>
+        <p id="before-you-start">You need 64-bit Windows 10 (version 1809 or later) or Windows 11, and a Microsoft account.</p>
+        <ol>
+          <li>Open Microsoft Store, search for <strong>Offisen</strong> and install it.</li>
+          <li>Start Offisen from the Start menu. After a short intro, the <strong>Home</strong> page opens.</li>
+          <li>Offisen asks whether you want to turn on optional diagnostic counting. You can continue without it.</li>
+          <li>Check the language. Offisen follows the Windows language, and you can change it in the settings.</li>
+          <li>Select a card on Home to open the section you want to use.</li>
+        </ol>
+        <p>Some features need an active subscription. If Offisen offers <strong>Start free month</strong>, you can try them first.</p>
+      </section>
+
+      <section aria-labelledby="navigation-heading">
+        <h2 id="navigation-heading"><span id="navigation">Find your way around</span></h2>
+        <p>Move between sections from the Home page or from the side panel on the left.</p>
+        <h3>Home</h3>
+        <p>Each card opens one section. The <strong>Today</strong> overview shows what concerns the current day. You can turn it off in the appearance settings.</p>
+        <h3>Side panel</h3>
         <ul>
-          <li>Open the application in which you want to record the task.</li>
-          <li>Prepare safe sample data when the task can change, submit, send, or delete information.</li>
-          <li>Place the target application in the state from which you normally begin the routine.</li>
-          <li>Close unrelated windows if they could be mistaken for the intended target.</li>
+          <li><strong>At the top:</strong> Home, followed by the main sections.</li>
+          <li><strong>At the bottom:</strong> Settings, Help, More options and My account.</li>
+          <li><strong>More options:</strong> refresh the subscription status, take a screenshot, open the Diagnostic center, see the version under About, or exit.</li>
         </ul>
+        <p>Use the button in the panel header to collapse the panel to icons or expand it again. In a narrow window the panel is hidden; open it with the button at the top left.</p>
+        <h3>Go back</h3>
+        <p>Select <strong>Back</strong> or press <kbd>Alt</kbd> + <kbd>←</kbd>. If an operation is running, Offisen asks you to stop it before you switch sections.</p>
+      </section>
+
+      <section aria-labelledby="personalize-heading">
+        <h2 id="personalize-heading"><span id="personalize">Personalize Offisen</span></h2>
+        <p>Open <strong>Settings</strong> in the side panel and choose a group. If you do not know where an option is, type its name in <strong>Search settings</strong>.</p>
+        <div class="table-scroll" role="region" aria-label="Settings" tabindex="0">
+          <table class="details-table" style="min-width: 34rem">
+            <thead><tr><th scope="col">What to change</th><th scope="col">Where to find it</th><th scope="col">Choices</th></tr></thead>
+            <tbody>
+              <tr><td>Language</td><td>Language and accessibility → Language</td><td>Follow the system or choose a language. The change applies right away.</td></tr>
+              <tr><td>Text size</td><td>Language and accessibility → Text size</td><td>100% to 150%</td></tr>
+              <tr><td>Theme</td><td>Appearance → Theme</td><td>System, light, dark, and two high-contrast themes</td></tr>
+              <tr><td>Today overview</td><td>Appearance → Show Today overview</td><td>On or off</td></tr>
+              <tr><td>Background motion</td><td>Appearance → Ambient Waves</td><td>Animated, static or off</td></tr>
+              <tr><td>First page</td><td>General → Open at startup</td><td>Home or one of the available sections</td></tr>
+              <tr><td>Intro</td><td>General → Play intro video</td><td>On or off. Sound is turned on separately.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first page and the intro change the next time you start Offisen.</p>
+      </section>
+
+      <section aria-labelledby="shortcuts-heading">
+        <h2 id="shortcuts-heading"><span id="shortcuts">Keyboard and accessibility</span></h2>
+        <p>You can use Offisen without a mouse. Screen readers can read the names of its controls.</p>
+        <div class="table-scroll" role="region" aria-label="Keyboard shortcuts" tabindex="0">
+          <table class="shortcut-table">
+            <thead><tr><th scope="col">Action</th><th scope="col">Shortcut</th></tr></thead>
+            <tbody>
+              <tr><td>Move to the next or previous control</td><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td></tr>
+              <tr><td>Activate the selected button</td><td><kbd>Enter</kbd> or <kbd>Space</kbd></td></tr>
+              <tr><td>Go back one step</td><td><kbd>Alt</kbd> + <kbd>←</kbd></td></tr>
+              <tr><td>Close a dialog, or go back where supported</td><td><kbd>Esc</kbd></td></tr>
+              <tr><td>Open one of the four main sections</td><td><kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>Alt</kbd> + <kbd>4</kbd></td></tr>
+              <tr><td>Pause or resume playback</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd></td></tr>
+              <tr><td>Stop playback in an emergency</td><td>Hold <kbd>Esc</kbd> for 1 second</td></tr>
+              <tr><td>Undo or redo in the Sequence Editor</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The shortcuts cannot be changed. Find the list under <strong>Settings → Hotkeys</strong>. If another program already uses <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>, use the buttons in Offisen.</p>
+      </section>
+
+      <section aria-labelledby="account-heading">
+        <h2 id="account-heading"><span id="account">Account and subscription</span></h2>
+        <p>You buy and manage the subscription through Microsoft Store. In Offisen, find it in the side panel under <strong>My account</strong>.</p>
+        <ul>
+          <li><strong>Activate:</strong> open <strong>Subscription</strong> and choose the offered option. Microsoft Store shows the price and terms before you confirm.</li>
+          <li><strong>Free month:</strong> when it ends, the subscription renews automatically at the price shown in Microsoft Store. If you cancel before it ends, you are not charged.</li>
+          <li><strong>Change or cancel:</strong> select <strong>Manage subscription</strong>. Your Microsoft account opens in the browser.</li>
+          <li><strong>Invoices and payments:</strong> links to your orders and payment options are on the same page.</li>
+        </ul>
+        <p>If Offisen does not recognize your subscription, check the internet connection and that Microsoft Store uses the account you paid with. Then select <strong>Refresh status</strong>. Confirmation can take a moment after a purchase, so do not buy again.</p>
       </section>
 
       <section aria-labelledby="first-automation-heading">
-        <h2 id="first-automation-heading"><span id="first-automation">Create your first automation</span></h2>
+        <h2 id="first-automation-heading"><span id="first-automation">Record your first sequence</span></h2>
+        <p>Automation records a task you repeat in Windows and performs it again when you ask. A recorded task is called a <strong>sequence</strong>. Recording and playback require an active subscription.</p>
+        <p>Start with a short task in a test document, where nothing can go wrong.</p>
         <ol>
-          <li><strong>Start recording.</strong> Select <strong>REC</strong> in Offisen.</li>
-          <li><strong>Perform the task.</strong> Work in the target application as you normally would. Keep the first recording short and deliberate.</li>
-          <li><strong>Stop recording.</strong> Select <strong>STOP</strong> when the routine is complete.</li>
-          <li><strong>Name and save the sequence.</strong> Use a name that describes the result, such as “Export weekly report”. Save your sequences before closing Offisen.</li>
-          <li><strong>Return to the starting state.</strong> Prepare the target application as it was before recording.</li>
-          <li><strong>Run the sequence.</strong> Select the saved sequence and choose <strong>PLAY</strong>. Watch the first run and confirm that it produces the expected result.</li>
+          <li>Open <strong>Automation</strong> in the side panel.</li>
+          <li>Bring the application and document to the state in which you normally begin.</li>
+          <li>Select <strong>REC</strong> and perform the steps as you usually do.</li>
+          <li>Return to Offisen and select <strong>STOP</strong>.</li>
         </ol>
+        <p>The sequence is saved automatically and appears in the list. Right-click it, choose <strong>Rename</strong> and use a name that describes the result, such as “Export weekly report”.</p>
+        <p>If the sequence is marked as unsaved, use <strong>Save</strong> or <strong>Save as new...</strong> on its row.</p>
       </section>
 
-      <section aria-labelledby="detailed-guides-heading">
-        <h2 id="detailed-guides-heading"><span id="detailed-guides">Detailed guides</span></h2>
-        <p>Go further once your first sequence works.</p>
+      <section aria-labelledby="safe-recording-heading">
+        <h2 id="safe-recording-heading"><span id="safe-recording">Record safely</span></h2>
+        <div class="notice">
+          <strong>Do not type passwords while recording.</strong> Offisen also records the text you type and saves it in the sequence as readable text. The same applies to security codes and other sensitive data.
+        </div>
         <ul>
-          <li><a href="/guide/editing-sequences/">Edit a sequence</a>: change text and waits, insert recordings, delete steps and save.</li>
-          <li><a href="/guide/merging-sequences/">Merge sequences</a>: combine saved sequences into a new one.</li>
-          <li><a href="/guide/text-insertion/">Text insertion</a>: decide where a sequence types.</li>
-          <li><a href="/guide/attached-sequences/">Attached sequences</a>: add optional steps that run only if their window is open.</li>
-          <li><a href="/guide/run-history/">Run History</a>: see how recent runs ended and when to use Retry.</li>
-          <li><a href="/guide/workday-timer/">Workday &amp; Timer</a>: set a daily alarm and a countdown.</li>
+          <li><strong>Sign in first.</strong> Start recording only after you have signed in.</li>
+          <li><strong>Keep Record passwords off.</strong> Offisen then leaves out text typed into recognized password fields, fields it cannot verify, and terminals. Some applications do not mark their password fields correctly, so do not rely on this protection alone.</li>
+          <li><strong>Limit recording to one application.</strong> If the task does not need others, turn off <strong>Record in other applications too</strong>.</li>
+          <li><strong>Check the result.</strong> Review the steps in the editor before you play or share the sequence.</li>
         </ul>
+        <p>Both options are under <strong>Settings → Automation</strong>. If you recorded a password by mistake, delete the sequence and every copy of it, then change the password.</p>
+      </section>
+
+      <section aria-labelledby="playback-heading">
+        <h2 id="playback-heading"><span id="playback">Play, pause and stop</span></h2>
+        <p id="safe-use">Open the right application and document first. A sequence can change or send data, so watch its first run and use test data.</p>
+        <ol>
+          <li>Select the sequence in the list.</li>
+          <li>In <strong>Repeat</strong>, enter how many times it should play. <strong>Infinite</strong> repeats it until you stop it.</li>
+          <li>Select <strong>PLAY</strong>.</li>
+        </ol>
+        <p>Use <strong>PAUSE</strong>, <strong>RESUME</strong> and <strong>STOP</strong> during playback, or the <a href="#shortcuts">keyboard shortcuts</a>. The <strong>↻</strong> button plays the last sequence again.</p>
+        <p>Stopping does not undo steps that have already run. Check what changed in the application before you play again.</p>
+        <p>If Offisen cannot find the recorded window, it may ask you to choose one. Select <strong>Use selected window</strong> only when you are sure it is the right one. The choice applies to that run only.</p>
+
+        <h3>Options for the selected sequence</h3>
+        <p>Open the <strong>Options</strong> panel with the button on the right edge of the window.</p>
+
+        <h4 id="start-condition">Playback conditions</h4>
+        <p>Turn on <strong>Run only if target is ready</strong> to start the sequence only when Offisen can identify its window, and set how long to wait. It does not check the document or the controls inside the window.</p>
+
+        <h4>Stop when a command fails</h4>
+        <p>Keep <strong>Stop sequence when a command fails</strong> on when the steps depend on each other. Safety-blocking failures always stop playback, even when this setting is off.</p>
+
+        <h4>Text insertion</h4>
+        <p>Choose where Offisen types when a sequence enters text.</p>
+        <ul>
+          <li><strong>Recorded:</strong> types in the recorded place. This is the default and most predictable mode.</li>
+          <li><strong>Current at start:</strong> at most the first text block goes to the current text cursor. Later blocks use their recorded place.</li>
+          <li><strong>Always current:</strong> text blocks that start with a click into a field go to the current text cursor.</li>
+        </ul>
+        <p>Text recorded without a click before it uses its recorded place in every mode. Read <a href="/guide/text-insertion/">Text insertion</a> for examples before relying on a current-cursor mode.</p>
+      </section>
+
+      <section aria-labelledby="compact-mode-heading">
+        <h2 id="compact-mode-heading"><span id="compact-mode">Compact mode</span></h2>
+        <p>Select <strong>Switch to Compact Mode</strong> in Automation to replace the main window with small controls that stay above your work. You cannot switch while recording. Select <strong>X</strong> to return to the main window.</p>
       </section>
 
       <section aria-labelledby="sequences-heading">
-        <h2 id="sequences-heading"><span id="sequences">Working with sequences</span></h2>
-        <p>A sequence is a saved set of recorded actions. Saved sequences remain available after Offisen is restarted.</p>
-        <div class="docs-card">
-          <h3>Keep sequences easy to recognize</h3>
-          <ul>
-            <li>Use a name based on the task or result.</li>
-            <li>Keep separate sequences for routines that start from different screens or applications.</li>
-            <li>Test a sequence again after the target application receives a significant update.</li>
-            <li>Use <strong>File → Open folder</strong> when you need direct access to your sequence files.</li>
-          </ul>
+        <h2 id="sequences-heading"><span id="sequences">Edit and organize sequences</span></h2>
+        <h3>Edit</h3>
+        <p>Right-click a sequence and choose <strong>Edit...</strong>. Changes are written only when you save, and until then you can take them back with <strong>Undo</strong>.</p>
+        <div class="table-scroll" role="region" aria-label="Editing a sequence" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">What to change</th><th scope="col">How</th></tr></thead>
+            <tbody>
+              <tr><td>Typed text or length of a wait</td><td><strong>Edit text</strong>, <strong>Edit wait</strong></td></tr>
+              <tr><td>Add a wait or new steps</td><td><strong>+ Insert</strong> → <strong>Insert wait</strong> or <strong>Insert recording</strong></td></tr>
+              <tr><td>Order of steps</td><td><strong>⋯</strong> → <strong>Move up</strong>, <strong>Move down</strong> or <strong>Move to…</strong></td></tr>
+              <tr><td>Copy or remove steps</td><td><strong>⋯</strong> → <strong>Duplicate</strong>, <strong>Delete step</strong> or <strong>Delete group</strong></td></tr>
+              <tr><td>Repeat only some steps</td><td><strong>⋯</strong> → <strong>Put in repeat</strong></td></tr>
+              <tr><td>Join whole sequences</td><td><strong>More options → Merge sequences...</strong> in Automation</td></tr>
+              <tr><td>Steps needed only sometimes</td><td><strong>+ Insert</strong> → <strong>Attach sequence</strong></td></tr>
+            </tbody>
+          </table>
         </div>
-        <p>You can select, rename, duplicate, delete, and move sequences in the main window. Review the selected sequence before changing its playback options.</p>
-        <p>To change the steps of a saved sequence, see <a href="/guide/editing-sequences/">Edit a sequence</a>. To combine sequences, see <a href="/guide/merging-sequences/">Merge sequences</a>.</p>
+        <p>For details, see <a href="/guide/editing-sequences/">Edit a sequence</a>, <a href="/guide/merging-sequences/">Merge sequences</a> and <a href="/guide/attached-sequences/">Attached sequences</a>.</p>
+        <h3>Organize</h3>
+        <p>Select the star to keep a sequence under <strong>Favorites</strong>. Right-click a sequence to rename, duplicate, export or delete it, or to show its file in File Explorer. Deleting removes the file after you confirm.</p>
       </section>
 
       <section aria-labelledby="sequence-files-heading">
         <h2 id="sequence-files-heading"><span id="sequence-files">Sequence files and other computers</span></h2>
-
         <h3 id="not-saved">What a sequence does not save</h3>
         <p>A sequence keeps its recorded steps, its text insertion mode, and its start condition and stop settings. It does not keep the state of the applications it works with. Before each run, prepare these yourself:</p>
         <ul>
@@ -133,82 +250,22 @@
         </ul>
 
         <h3>Where sequences are stored</h3>
-        <p>Offisen saves each sequence as an <strong>.acseq</strong> file in one folder on your computer. Select <strong>File → Open folder</strong> to see the files, or right-click a sequence and select <strong>Show in folder</strong> to find its file. Before you make larger changes to a sequence you rely on, copy its file to another location.</p>
+        <p>Offisen saves each sequence as an <strong>.acseq</strong> file on your computer. To see the files, select <strong>Options → Open folder</strong> in Automation. If you change files outside Offisen, select <strong>Refresh Sequences</strong>.</p>
         <div class="notice">
           <strong>Review a file before you share it.</strong> An .acseq file can contain the text you typed while recording, including passwords, as well as window titles and names of controls. This content is not encrypted.
         </div>
 
-        <h3>A sequence is missing from the list</h3>
-        <p>Offisen lists a sequence only if it can read its file. Check that the file is still in the sequences folder.</p>
-        <ul>
-          <li>If the main window shows <strong>Sequences this version of Offisen cannot open</strong>, read the reason next to the file name. A file saved by a newer version needs an Offisen update.</li>
-          <li>A badly damaged file may be left out of the list without a message. Replace it with a copy that works, or record the sequence again.</li>
-        </ul>
-
-        <h3 id="another-computer">Use a sequence on another computer</h3>
-        <p>Offisen must be installed on the other computer, with an active subscription.</p>
+        <h3 id="another-computer">Back up or move a sequence</h3>
         <ol>
-          <li>Copy the .acseq file from the sequences folder on the first computer.</li>
-          <li>On the other computer, select <strong>File → Open folder</strong> and paste the file there. Do not replace an existing file with the same name.</li>
-          <li>Restart Offisen. The sequence appears in the list.</li>
-          <li>Prepare the target application, use sample data and watch the first run with 1 repeat.</li>
+          <li>Right-click the sequence, choose <strong>Export</strong> and save the file.</li>
+          <li>On the other computer, open Automation and select <strong>Options → Import Sequence</strong>.</li>
+          <li>Prepare the application, use test data and watch the first run with 1 repeat.</li>
         </ol>
-        <p>A copied sequence is not guaranteed to work. Offisen looks for the recorded application, window and controls, so a different application version, display language, window title, layout or screen setup can stop playback. If that happens, record the sequence again on that computer.</p>
-        <p>Favorites, Run History and target check exceptions are stored separately and do not move with the file.</p>
-      </section>
+        <p>An imported sequence is not guaranteed to work. A different application version, display language, window title or screen setup can stop playback. If that happens, record the sequence again on that computer. Play only sequences from a source you trust.</p>
+        <p>Favorites, Run History and target check exceptions do not move with the file.</p>
 
-      <section aria-labelledby="playback-heading">
-        <h2 id="playback-heading"><span id="playback">Playback and repeat</span></h2>
-        <p>Select the sequence you want to run before pressing <strong>PLAY</strong>. Offisen takes a snapshot of the selected playback settings when the run begins, so later changes apply to the next run.</p>
-
-        <h3>Repeat options</h3>
-        <ul>
-          <li><strong>Finite repeat:</strong> enter how many times the sequence should run.</li>
-          <li><strong>Infinite repeat:</strong> choose the infinity option to continue until you stop playback.</li>
-        </ul>
-        <p>Repeat options are not saved with the sequence. Each time you start Offisen, they return to <strong>1</strong> repeat with infinite repeat off. Check them before you press <strong>PLAY</strong>.</p>
-
-        <h3 id="start-condition">Start condition</h3>
-        <p>If <strong>Run only if target is ready</strong> is enabled, Offisen waits up to the selected number of seconds for the intended target. In Offisen 1.0.11.0, after a timeout during an interactive start, Offisen may ask you to confirm a window if an expected target was not found and there is a suitable open window for every missing target.</p>
-        <p>Confirm only the intended windows. Offisen checks them again before playback and uses the confirmation for that run only. The prompt is unavailable for unattended starts, ambiguous targets or invalid recorded target information. If confirmation is unavailable, cancelled or fails the recheck after a timeout, playback does not start.</p>
-
-        <h3>Stop when a command fails</h3>
-        <p>Enable <strong>Stop sequence when a command fails</strong> when playback should end instead of continuing after an ordinary command fails. Safety-blocking failures always stop playback, even when this setting is off.</p>
-
-        <h3>Text insertion</h3>
-        <p>Choose where Offisen types when a sequence enters text.</p>
-        <ul>
-          <li><strong>Recorded:</strong> types in the recorded place. This is the default and most predictable mode.</li>
-          <li><strong>Current at start:</strong> at most the first text block goes to the current text cursor. Later blocks use their recorded place.</li>
-          <li><strong>Always current:</strong> text blocks that start with a click into a field go to the current text cursor.</li>
-        </ul>
-        <p>Text recorded without a click before it uses its recorded place in every mode. Read <a href="/guide/text-insertion/">Text insertion</a> for examples before relying on a current-cursor mode.</p>
-
-        <h3>Pause, resume, and stop</h3>
-        <p>You can pause a running sequence, resume it when ready, or stop it completely. After stopping, prepare the target application again before starting a new run.</p>
-      </section>
-
-      <section aria-labelledby="compact-mode-heading">
-        <h2 id="compact-mode-heading"><span id="compact-mode">Compact mode</span></h2>
-        <p>Compact mode keeps the essential recording and playback controls in a smaller window. The current sequence must be selected before playback can start. Repeat information is shown as a count such as <strong>3×</strong> or as <strong>∞</strong>.</p>
-        <p>Use the compact-view shortcut to move between the main and compact windows without interrupting your workflow.</p>
-      </section>
-
-      <section aria-labelledby="shortcuts-heading">
-        <h2 id="shortcuts-heading"><span id="shortcuts">Keyboard shortcuts</span></h2>
-        <div class="table-scroll" role="region" aria-label="Keyboard shortcuts" tabindex="0">
-          <table class="shortcut-table">
-            <thead>
-              <tr><th scope="col">Action</th><th scope="col">Shortcut</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Pause or resume playback</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd></td></tr>
-              <tr><td>Stop playback</td><td>Hold <kbd>Esc</kbd> for 1 second</td></tr>
-              <tr><td>Toggle compact view</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>If the primary compact-view shortcut is unavailable on your system, Offisen may use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> instead.</p>
+        <h3>A sequence is missing from the list</h3>
+        <p>Check that its file is still in the folder. If the list shows <strong>Sequences this version of Offisen cannot open</strong>, read the reason next to the file name. A file saved by a newer version needs an Offisen update.</p>
       </section>
 
       <section aria-labelledby="function-keys-heading">
@@ -219,47 +276,54 @@
         <p>For details about modifier combinations, laptop Fn keys, and playback safety, see <a href="/support/function-keys/">How Offisen handles F1–F12 function keys</a>.</p>
       </section>
 
-      <section aria-labelledby="safe-use-heading">
-        <h2 id="safe-use-heading"><span id="safe-use">Using Offisen safely</span></h2>
+      <section aria-labelledby="detailed-guides-heading">
+        <h2 id="detailed-guides-heading"><span id="detailed-guides">Detailed guides</span></h2>
         <ul>
-          <li>Observe the first playback of every new or changed sequence.</li>
-          <li>Test with non-critical data before using a sequence on important records.</li>
-          <li>Make sure the intended application and window are open before playback.</li>
-          <li>Do not continue when Offisen reports that it cannot identify the target safely.</li>
-          <li>Use pause or stop whenever the target application is no longer in the expected state.</li>
+          <li><a href="/guide/editing-sequences/">Edit a sequence</a>: change text and waits, insert recordings, repeat or delete steps, and save.</li>
+          <li><a href="/guide/merging-sequences/">Merge sequences</a>: combine saved sequences into a new one.</li>
+          <li><a href="/guide/text-insertion/">Text insertion</a>: decide where a sequence types.</li>
+          <li><a href="/guide/attached-sequences/">Attached sequences</a>: add optional steps that run only if their window is open.</li>
+          <li><a href="/guide/run-history/">Run History</a>: see how recent runs ended and when to use Retry.</li>
+          <li><a href="/guide/workday-timer/">Workday &amp; Timer</a>: set a daily alarm and a countdown.</li>
         </ul>
-        <p>Offisen blocks playback when it cannot safely resolve the recorded target. This is designed to prevent input from being sent to the wrong place.</p>
       </section>
 
       <section aria-labelledby="troubleshooting-heading">
         <h2 id="troubleshooting-heading"><span id="troubleshooting">Troubleshooting</span></h2>
-
-        <h3>The Play button is unavailable</h3>
-        <p>Make sure a sequence is selected. In compact mode, playback also requires a valid selected sequence.</p>
-
-        <h3>The sequence does not start</h3>
-        <p>Open the intended target application and return it to the expected starting screen. If a <a href="#start-condition">start condition</a> is enabled, check its waiting time and try again.</p>
-
-        <h3>Playback stops with a diagnostic code</h3>
-        <p>Use the support address shown by Offisen, or open the <a href="/support/codes/">complete diagnostic code directory</a>. Select the exact <strong>OFS-XXXX</strong> code from the problem dialog or diagnostic report.</p>
-
-        <h3>A previously working sequence no longer works</h3>
-        <p>Check whether the target application, window title, starting screen, or workflow has changed. If the change is permanent, record the sequence again from the new starting state.</p>
-
-        <h3>You want to check how a run ended</h3>
-        <p>Open <a href="/guide/run-history/">Run History</a> to see the results and details of the most recent started playback sessions.</p>
-
-        <h3>You need more help</h3>
-        <p>Keep the diagnostic report and its correlation ID. Contact <a href="mailto:info@offisen.app">info@offisen.app</a> and describe what you expected, what happened, and whether the issue can be repeated.</p>
-        <p>Before sending a report, review it and remove confidential information you do not wish to share. A copied or exported report can contain more technical detail than an optional diagnostic summary.</p>
+        <div class="table-scroll" role="region" aria-label="Common problems" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What to try</th></tr></thead>
+            <tbody>
+              <tr><td>The side panel is not visible</td><td>Make the window wider, or use the button at the top left.</td></tr>
+              <tr><td>Text is small or hard to read</td><td>Increase the text size or choose a high-contrast theme.</td></tr>
+              <tr><td>Offisen is in the wrong language</td><td>Open Settings → Language and accessibility → Language.</td></tr>
+              <tr><td>You cannot switch to another section</td><td>Stop the running operation.</td></tr>
+              <tr><td>The subscription is not shown as active</td><td>Check the internet connection and the Microsoft Store account, then select Refresh status.</td></tr>
+              <tr><td>PLAY is unavailable</td><td>Select a sequence in the list.</td></tr>
+              <tr><td>The sequence did not start</td><td>Open its application and the right document, then try again. If a <a href="#start-condition">playback condition</a> is on, check its waiting time.</td></tr>
+              <tr><td>Offisen cannot choose between windows (<a href="/support/codes/OFS-1806/">OFS-1806</a>)</td><td>Close windows of the same application that you do not need.</td></tr>
+              <tr><td>The window cannot be activated (<a href="/support/codes/OFS-1501/">OFS-1501</a>)</td><td>Check that it is open and that no dialog is waiting in it.</td></tr>
+              <tr><td>The application runs with higher permissions (<a href="/support/codes/OFS-1001/">OFS-1001</a>)</td><td>If possible, start it without administrator rights.</td></tr>
+              <tr><td>Windows was locked during the run (<a href="/support/codes/OFS-1602/">OFS-1602</a>)</td><td>Unlock it and check which steps have already run before you play again.</td></tr>
+              <tr><td>Steps are missing from a recording</td><td>Turn on Record in other applications too and record the task again.</td></tr>
+              <tr><td>Typed text is missing from a recording</td><td>Offisen treated the field as a password field or could not verify it. Type that text yourself.</td></tr>
+              <tr><td>Steps run faster than the application</td><td>Insert a wait after the step that opens a window or loads data.</td></tr>
+              <tr><td>Text was typed in the wrong place</td><td>Check Options → Text insertion.</td></tr>
+              <tr><td>A sequence that worked before now fails</td><td>Check whether the application, window title or starting screen has changed. If the change is permanent, record the task again.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For any other code, open the <a href="/support/codes/">diagnostic code directory</a>. To check how a run ended, open <a href="/guide/run-history/">Run History</a>.</p>
+        <h3>Get more help</h3>
+        <p>Contact <a href="mailto:info@offisen.app">info@offisen.app</a>. Include the Offisen version from <strong>More options → About</strong>, what you did, and the exact message or code. For technical details, select <strong>More options → Diagnostic center → Export report</strong>.</p>
+        <p>Before sending a report, review it and remove confidential information you do not wish to share. Never send passwords. An exported report can contain more technical detail than an optional diagnostic summary.</p>
       </section>
 
       <section aria-labelledby="optional-diagnostics-heading">
         <h2 id="optional-diagnostics-heading">Optional diagnostic summaries</h2>
-        <p>The controls below apply to Offisen 1.0.8.0 and later. Older Store versions may work differently: versions up to 1.0.5.0 keep optional counts on your device and cannot send them through this feature.</p>
         <p>Optional counting stays off until you choose <strong>Turn on collection</strong> after the explanation. <strong>Continue without collection</strong>, closing the window or pressing Escape keeps it off. Ordinary diagnostics and automation work without optional counting.</p>
         <ol>
-          <li>Open <strong>Settings → Help improve Offisen</strong>.</li>
+          <li>Open <strong>Settings → Privacy and diagnostics</strong>.</li>
           <li>Open <strong>Collect diagnostic data and ask before sending</strong> and review the explanation before choosing <strong>Turn on collection</strong>. If collection is already on, the setting turns it off.</li>
           <li>You can control occasional questions separately with <strong>Ask me occasionally to send the data</strong>. This does not enable collection or sending. Automatic questions wait at least seven days after activation or turning questions on.</li>
           <li>Choose <strong>Review and send diagnostic data...</strong> to review the version, code, severity and count in the prepared batch. You can do this at any time, including before the first automatic question.</li>
@@ -269,6 +333,11 @@
         <p>Deleting local counts does not delete workflows, run history, exported reports or data already sent, and it does not recall an upload already started. Offisen reports if deletion could not be completed and lets you try again.</p>
         <p>If collection was enabled in an older version, it pauses until you confirm the new explanation. A previously saved choice to turn it off stays off.</p>
         <p>Read <a href="/support/optional-diagnostics/">How Offisen collects and protects optional diagnostic data</a> for an overview, or the <a href="/privacy-policy/#diagnostics-heading">Privacy Policy</a> for processing details and your rights.</p>
+      </section>
+
+      <section aria-labelledby="closing-heading">
+        <h2 id="closing-heading"><span id="closing">Close Offisen</span></h2>
+        <p>Close the window, or select <strong>More options → Exit</strong>. Offisen warns you about unsaved work. Stop any running operation before you close it.</p>
       </section>
     </main>
 
