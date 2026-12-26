@@ -108,7 +108,7 @@ if ($locations.Count -ne ($locations | Sort-Object -Unique).Count) { $problems.A
 $codes = @([regex]::Matches($pages['/support/codes/'], '/support/codes/(OFS-\d{4})/') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 if ($codes.Count -ne 26) { $problems.Add("code directory lists $($codes.Count) codes, expected 26") }
 foreach ($code in $codes) { if (-not $pages.ContainsKey("/support/codes/$code/")) { $problems.Add("no article for $code") } }
-foreach ($chapter in 'editing-sequences', 'merging-sequences', 'text-insertion', 'attached-sequences', 'run-history', 'workday-timer') {
+foreach ($chapter in 'automation', 'editing-sequences', 'merging-sequences', 'text-insertion', 'attached-sequences', 'run-history', 'planner', 'workspaces', 'vault', 'ai-assistant', 'insights', 'screenshot', 'workday-timer') {
     if (-not $pages.ContainsKey("/guide/$chapter/")) { $problems.Add("missing chapter $chapter") }
     if ($pages['/guide/'] -notmatch "href=`"/guide/$chapter/`"") { $problems.Add("/guide/ does not link $chapter") }
 }
