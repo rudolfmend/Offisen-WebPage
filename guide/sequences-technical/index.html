@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>How saved sequences find their target | Offisen User Guide</title>
+  <meta name="description" content="What an Offisen sequence file saves, how the target window and control are found again, and what limits reuse after a restart.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#38bdf8">
+
+  <link rel="canonical" href="https://www.offisen.app/guide/sequences-technical/">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <script src="/JS/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="/CSS/style.css?v=12">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.offisen.app/guide/sequences-technical/">
+  <meta property="og:title" content="How saved sequences find their target | Offisen User Guide">
+  <meta property="og:description" content="A technical reference for saved data, finding the target again and the practical limits of reuse after a restart.">
+  <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <span id="theme-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <div class="container page-docs">
+    <a href="/guide/" class="back-link" aria-label="Go back to the User Guide">← User Guide</a>
+
+    <header>
+      <p class="eyebrow">Offisen User Guide</p>
+      <h1>How saved sequences find their target again</h1>
+      <p class="subtitle">A technical reference for saved data, finding the target again and the practical limits of reuse after a restart.</p>
+    </header>
+
+    <main id="main-content">
+      <nav class="docs-nav" aria-label="Guide chapters">
+        <strong>Guide chapters</strong>
+        <ul>
+          <li><a href="/guide/editing-sequences/">Edit a sequence</a></li>
+          <li><a href="/guide/merging-sequences/">Merge sequences</a></li>
+          <li><a href="/guide/text-insertion/">Text insertion</a></li>
+          <li><a href="/guide/attached-sequences/">Attached sequences</a></li>
+          <li><a href="/guide/run-history/">Run History</a></li>
+          <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
+          <li><a href="/guide/sequences-technical/" aria-current="page">Technical guide</a></li>
+        </ul>
+      </nav>
+
+      <section class="support-summary" aria-labelledby="scope-heading">
+        <h2 id="scope-heading">Purpose and verified scope</h2>
+        <p>This page is for administrators and technical users. For everyday use, start with the <a href="/guide/">User Guide</a>.</p>
+        <p>A saved <code>.acseq</code> file preserves a sequence for later playback. Its target information allows Offisen to look for a currently running window when the original window no longer exists.</p>
+        <p>Manual testing covered loading a saved sequence, closing and reopening the target application, finding its new window and replaying a recorded click. Clicking by position inside the window was also verified after the target application was restarted.</p>
+        <p><strong>What this does not prove:</strong> the test restarted the target application. It did not include a separate full Windows restart or a different computer.</p>
+      </section>
+
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading">What is saved and what is live</h2>
+        <div class="table-scroll" role="region" aria-label="Saved sequence data and live state" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Area</th><th scope="col">What it means in practice</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sequence content</strong></td><td>The name, description and ordered steps, with their recorded text, keys and settings. Only the last successfully saved state is available when the sequence is loaded again.</td></tr>
+              <tr><td><strong>Window identity</strong></td><td>The process name, window title and Win32 window class. These describe the target; they are not a permanent link to a running window.</td></tr>
+              <tr><td><strong>Control information</strong></td><td>Available details of the recorded control, such as its automation ID, name, class and control type. How much is available depends on the application and the control.</td></tr>
+              <tr><td><strong>Geometry</strong></td><td>The click position inside the control and, where available, inside the window's client area, with the client area size and window DPI. The same control may not be at that position later.</td></tr>
+              <tr><td><strong>Text insertion mode</strong></td><td>The mode is saved with the sequence. The current position of the text cursor is not.</td></tr>
+              <tr><td><strong>Window handle and process ID</strong></td><td>Not used as saved identity. The window handle is not written to the file, so Offisen looks for the window again.</td></tr>
+              <tr><td><strong>Repeat options</strong></td><td>Not saved. Each time Offisen starts, they return to 1 repeat with infinite repeat off. Repeat settings of individual steps are separate and are saved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The document, open tabs, sign-in and current view of the target application are not saved either. See <a href="/guide/#sequence-files">Sequence files and other computers</a>.</p>
+      </section>
+
+      <section aria-labelledby="window-heading">
+        <h2 id="window-heading">How the window is found</h2>
+        <p>For a step that uses its recorded target, Offisen narrows the open windows in this order:</p>
+        <ol>
+          <li><strong>Process:</strong> if the process name is known, only windows of that process are considered.</li>
+          <li><strong>Title:</strong> an exact title match takes precedence over a partial match. Letter case does not matter.</li>
+          <li><strong>Window class:</strong> used only to narrow several equally good title matches. A different class does not reject a window that is already the only match.</li>
+          <li><strong>Controls:</strong> if several windows are still possible, the recorded control can help distinguish them.</li>
+        </ol>
+        <p>If no single window can be established, playback stops with <a href="/support/codes/OFS-1806/">OFS-1806</a>. Bringing one of two indistinguishable windows to the foreground is not a reliable way to resolve this.</p>
+        <p>The condition of an attached sequence can use a different rule. See <a href="/guide/attached-sequences/">Attached sequences</a>.</p>
+      </section>
+
+      <section aria-labelledby="control-heading">
+        <h2 id="control-heading">How the click position is found</h2>
+        <p>Finding the window and finding the control inside it are separate decisions. A matching live control is stronger evidence than a position in the window.</p>
+        <p>If the control cannot be found, Offisen may use the recorded position inside the window's client area, which excludes the title bar and borders. It does so only if the recorded data is complete and the safety checks pass. The position alone does not confirm that the same button or content is there.</p>
+        <ul>
+          <li>If the position cannot be converted safely, playback stops with <a href="/support/codes/OFS-1402/">OFS-1402</a>.</li>
+          <li>In some popups and flyouts, Offisen does not click by position at all and stops with <a href="/support/codes/OFS-1804/">OFS-1804</a>.</li>
+        </ul>
+        <p><strong>The same DPI does not mean compatible geometry.</strong> OFS-1402 can also appear when the window's width and height have changed in clearly different proportions, even if the recorded and current DPI are identical.</p>
+      </section>
+
+      <section aria-labelledby="text-heading">
+        <h2 id="text-heading">Where text goes</h2>
+        <p><strong>Recorded</strong> uses the recorded target. <strong>Current at start</strong> and <strong>Always current</strong> deliberately replace it with the current text cursor for some text blocks. They do not restore an old cursor position, so prepare the field before playback. For the exact rules, see <a href="/guide/text-insertion/">Text insertion</a>.</p>
+      </section>
+
+      <section aria-labelledby="procedure-heading">
+        <h2 id="procedure-heading">Test reuse step by step</h2>
+        <ol>
+          <li><strong>Set a known starting state.</strong> Open the required application, document and view. Note the window size and display setup. Keep only one possible target window open.</li>
+          <li><strong>Record, check and save.</strong> Review the order of steps, their text and the text insertion mode. Save the sequence and keep a copy of the working <code>.acseq</code> file.</li>
+          <li><strong>Restart deliberately.</strong> Close and reopen what you are testing, then restore the starting state. Note whether you restarted the target application, Offisen or Windows.</li>
+          <li><strong>Run once.</strong> Select the sequence, set 1 repeat with infinite repeat off and choose <strong>PLAY</strong>. Check the result in the application, not only the completion status.</li>
+          <li><strong>Restore before retrying.</strong> If a step fails or goes to the wrong place, stop playback. Note the step and diagnostic code, check what has already changed and restore the starting state.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="problems-heading">
+        <h2 id="problems-heading">Troubleshooting</h2>
+        <div class="table-scroll" role="region" aria-label="Common problems when reusing a saved sequence" tabindex="0">
+          <table class="details-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What to check</th></tr></thead>
+            <tbody>
+              <tr><td><strong>The file is missing or cannot be read</strong></td><td>Check that the file is in the sequences folder, is not empty and has finished synchronizing. Use a working copy or record the sequence again.</td></tr>
+              <tr><td><strong>The window or control is not found</strong></td><td>Confirm that the application is open and ready. Compare the window title, display language and required dialog with the recording.</td></tr>
+              <tr><td><strong>OFS-1806: several matching windows</strong></td><td>Save your work and close the extra windows. Windows with the same process, title and class can be indistinguishable.</td></tr>
+              <tr><td><strong>OFS-1402: position not converted</strong></td><td>Compare the recorded and current window size, DPI and monitor setup in the report. Restore the window's proportions or record again in the new layout.</td></tr>
+              <tr><td><strong>Text or a click goes to the wrong place</strong></td><td>Stop playback. Check the text insertion mode, active field, document, tab and scroll position. The right window can still show the wrong content.</td></tr>
+              <tr><td><strong>It fails once, then works</strong></td><td>The target may not have been ready, but a later success does not prove the cause. Check the diagnostic code and restore the starting state before trying again.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Limits of reuse</h2>
+        <ul>
+          <li><strong>Application changes:</strong> titles, languages, controls and layout can change. Test the sequence again after an update.</li>
+          <li><strong>Weak targets:</strong> identical windows, controls with little identifying information and short-lived popups are harder to find again.</li>
+          <li><strong>Clicking by position:</strong> scrolling, new content or a rearranged toolbar can change what is at the recorded position.</li>
+          <li><strong>Other computers:</strong> a successful restart test on one computer does not prove that the sequence works on another. Test each one separately.</li>
+          <li><strong>Older recordings:</strong> a file from an older version may lack the information described here. Record the sequence again if it is not reliable.</li>
+          <li><strong>Partial runs:</strong> stopping playback does not undo completed steps, and a new run does not continue from the failed step.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="support-heading">
+        <h2 id="support-heading">Information for support</h2>
+        <p>Contact <a href="mailto:info@offisen.app">info@offisen.app</a> and include:</p>
+        <ul>
+          <li>the Offisen and target application versions;</li>
+          <li>the failing step, exact diagnostic code and diagnostic report;</li>
+          <li>the number of matching windows and any display or layout changes;</li>
+          <li>what was restarted, and whether the problem repeats from the same starting state.</li>
+        </ul>
+        <p>Review the report before sending it. An <code>.acseq</code> file can contain typed text, including passwords, so check it before you share it.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/guide/">User Guide</a> · <a href="/support/codes/">Diagnostic codes</a> · <a href="/">Offisen homepage</a> · <a href="/privacy-policy/">Privacy Policy</a></p>
+      <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="/JS/theme.js?v=2" defer></script>
+</body>
+</html>
