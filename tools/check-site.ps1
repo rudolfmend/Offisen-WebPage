@@ -106,7 +106,7 @@ if ($locations.Count -ne ($locations | Sort-Object -Unique).Count) { $problems.A
 
 # Expected content
 $codes = @([regex]::Matches($pages['/support/codes/'], '/support/codes/(OFS-\d{4})/') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
-if ($codes.Count -ne 26) { $problems.Add("code directory lists $($codes.Count) codes, expected 26") }
+if ($codes.Count -ne 28) { $problems.Add("code directory lists $($codes.Count) codes, expected 28") }
 foreach ($code in $codes) { if (-not $pages.ContainsKey("/support/codes/$code/")) { $problems.Add("no article for $code") } }
 foreach ($chapter in 'editing-sequences', 'merging-sequences', 'text-insertion', 'attached-sequences', 'run-history', 'workday-timer') {
     if (-not $pages.ContainsKey("/guide/$chapter/")) { $problems.Add("missing chapter $chapter") }

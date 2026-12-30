@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>OFS-1003: Check what you copied | Offisen Support</title>
+  <meta name="description" content="What the Offisen notice OFS-1003 means and how to check that the clipboard holds no names, passwords or account details before you start an automation.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#38bdf8">
+
+  <link rel="canonical" href="https://www.offisen.app/support/codes/OFS-1003/">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <script src="/JS/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="/CSS/style.css?v=13">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.offisen.app/support/codes/OFS-1003/">
+  <meta property="og:title" content="OFS-1003: Check what you copied">
+  <meta property="og:description" content="A one-time reminder to check that what you copied does not include names, passwords or account access details. It is not an error.">
+  <meta property="og:image" content="https://www.offisen.app/assets/Offisen-hero-trsp-bg-2048x2048.webp">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <span id="theme-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <div class="container page-docs">
+    <a href="/support/codes/" class="back-link" aria-label="Go back to all diagnostic codes">← All diagnostic codes</a>
+
+    <header>
+      <span class="error-code">OFS-1003</span>
+      <h1>Check what you copied</h1>
+      <p class="subtitle">A one-time reminder to check that what you copied does not include names, passwords or account access details. It is not an error.</p>
+    </header>
+
+    <main id="main-content">
+      <p class="version-note">This code applies to Offisen versions that include the vault. Offisen 1.0.11.0 does not include it and does not show this code.</p>
+
+      <section class="support-summary" aria-labelledby="meaning-heading">
+        <h2 id="meaning-heading">What this means</h2>
+        <p>Nothing is wrong. Offisen shows this notice before you start recording or playback for the first time.</p>
+        <p>Anything you copy (Ctrl+C) stays on the computer's clipboard until something replaces it. When you or a sequence paste it (Ctrl+V), it can end up somewhere else by mistake. The notice reminds you to check this before you start an automation.</p>
+      </section>
+
+      <section class="support-action" aria-labelledby="action-heading">
+        <h2 id="action-heading">What to do</h2>
+        <ol>
+          <li>Think about what you copied last. If you are not sure, paste it into an empty Notepad window, look at it and close Notepad without saving.</li>
+          <li>If it includes names, passwords or account access details, copy some other harmless text. It replaces what was on the clipboard.</li>
+          <li>Select <strong>Continue</strong>. To start later, select <strong>Cancel</strong>. It cancels only this start.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="why-heading">
+        <h2 id="why-heading">When it appears</h2>
+        <ul>
+          <li>It appears before the first recording or playback that you start yourself, after you install Offisen or update to a version with the vault.</li>
+          <li>Normally you see it only once, whether you select <strong>Continue</strong> or <strong>Cancel</strong>.</li>
+          <li>It does not appear for scheduled starts and does not block them.</li>
+        </ul>
+        <p>Offisen does not read or change the clipboard to show this notice. It does not know whether you copied anything sensitive.</p>
+      </section>
+
+      <section aria-labelledby="example-heading">
+        <h2 id="example-heading">Example</h2>
+        <p>You copied a password from an email to sign in to an account. Later you start a sequence that pastes text into a form. If the sequence does not copy anything new first, it could paste the password into the form. Copying a harmless word before you start prevents this.</p>
+      </section>
+
+      <section aria-labelledby="difference-heading">
+        <h2 id="difference-heading">How this differs from OFS-1002</h2>
+        <p><strong>OFS-1003</strong> is a reminder and you can continue straight away. <a href="/support/codes/OFS-1002/">OFS-1002</a> blocks the start, because a secret copied from the vault may still be on the clipboard.</p>
+      </section>
+
+      <section aria-labelledby="details-heading">
+        <h2 id="details-heading">Diagnostic details</h2>
+        <div class="table-scroll" role="region" aria-label="OFS-1003 diagnostic details" tabindex="0">
+          <table class="details-table">
+            <tbody>
+              <tr><th scope="row">Code</th><td>OFS-1003</td></tr>
+              <tr><th scope="row">Symbol</th><td>VaultClipboardFirstUseNotice</td></tr>
+              <tr><th scope="row">Domain</th><td>Permissions and security</td></tr>
+              <tr><th scope="row">Layer</th><td>Security and session</td></tr>
+              <tr><th scope="row">Phase</th><td>Recording or playback, before the first start</td></tr>
+              <tr><th scope="row">Severity</th><td>Information</td></tr>
+              <tr><th scope="row">Retryable</th><td>Yes; you can continue or start again later</td></tr>
+              <tr><th scope="row">Privacy</th><td>Safe support context: the state of Offisen's own record. It does not contain clipboard content.</td></tr>
+              <tr><th scope="row">Safety policy</th><td>Show a notice; do not block</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="support-heading">
+        <h2 id="support-heading">If the notice keeps appearing</h2>
+        <p>If you see OFS-1003 before every start, Offisen may not be able to save that it has already shown the notice. Restart Offisen and try again.</p>
+        <p>If that does not help, contact <a href="mailto:info@offisen.app">info@offisen.app</a>. Include the code, Offisen version and a short description of what happened. Never send a password or the content of your clipboard.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/support/codes/">Diagnostic codes</a> · <a href="/guide/">User Guide</a> · <a href="/">Offisen homepage</a> · <a href="/privacy-policy/">Privacy Policy</a></p>
+      <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="/JS/theme.js?v=2" defer></script>
+</body>
+</html>
