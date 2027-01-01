@@ -9,6 +9,7 @@ https://offisen.app
 Static HTML, CSS and JavaScript without a build step or third-party libraries. Comments in the files say what each part does.
 
 - `CSS/style.css`, `JS/site.js`: every page (site bar, search, guide layout). `CSS/home.css`, `JS/home.js`: the home page with the recording demo and the calculator.
+- `powershell -ExecutionPolicy Bypass -File tools\preview.ps1` opens the site from this folder.
 - After any change of text in the guide, support or privacy pages run `pwsh -File tools/build-search-index.ps1`, then `pwsh -File tools/check-site.ps1 -Root .`.
 - A comment `<!-- RELEASE: ... -->` marks what must be decided before the pages go live. The check fails while one is left.
 - After a change of a CSS or JavaScript file raise its `?v=` number on all pages.
