@@ -1,7 +1,6 @@
 (function () {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
-  const icon = document.getElementById('theme-icon');
 
   function readSavedTheme() {
     try {
@@ -21,12 +20,9 @@
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    if (!toggle || !icon) return;
-
+    if (!toggle) return;
     // The button names the action it offers, not the current state.
-    const toDark = theme !== 'dark';
-    const label = toDark ? 'Switch to dark theme' : 'Switch to light theme';
-    icon.textContent = toDark ? '🌙' : '🌞';
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('title', label);
   }

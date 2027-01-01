@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://www.offisen.app/support/optional-diagnostics/">
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.offisen.app/support/optional-diagnostics/">
   <meta property="og:title" content="How Offisen collects and protects optional diagnostic data">
@@ -19,7 +19,21 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><span id="theme-icon" aria-hidden="true">🌙</span></button>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#demo">Try it</a>
+        <a href="/#pricing">Subscription</a>
+        <a href="/guide/">User Guide</a>
+        <a href="/support/codes/" aria-current="true">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
   <div class="container page-docs">
     <a href="/guide/" class="back-link">← Back to the User Guide</a>
     <header>
@@ -66,7 +80,8 @@
       <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
     </footer>
   </div>
-  <script src="/JS/theme.js?v=2" defer></script>
+  <script src="/JS/theme.js?v=3" defer></script>
+  <script src="/JS/site.js?v=1" defer></script>
 
 </body>
 </html>

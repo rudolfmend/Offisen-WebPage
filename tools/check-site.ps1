@@ -2,12 +2,12 @@
 # Usage: pwsh -File tools/check-site.ps1 -Root <folder>. Exit code 1 when anything is wrong.
 param([Parameter(Mandatory)][string]$Root)
 
-$Root = (Resolve-Path $Root).Path.TrimEnd('\')
+$Root = (Resolve-Path $Root).Path.TrimEnd('\', '/')
 $void = 'meta','link','br','img','input','hr','source','area','base','col','embed','param','track','wbr','path','circle','rect','line','polygon','polyline','ellipse','use','stop'
 $problems = [Collections.Generic.List[string]]::new()
 
 $files = Get-ChildItem $Root -Recurse -Filter index.html |
-    Where-Object { $_.FullName.Substring($Root.Length) -notmatch '\\(\.git|\.vs|api|tools)\\' }
+    Where-Object { $_.FullName.Substring($Root.Length) -notmatch '[\\/](\.git|\.vs|api|tools)[\\/]' }
 $pages = @{}
 foreach ($file in $files) {
     $relative = $file.DirectoryName.Substring($Root.Length).Replace('\', '/').TrimStart('/')
@@ -78,6 +78,7 @@ foreach ($url in ($pages.Keys | Sort-Object)) {
     if ($text -match '(?i)coming in version|upcoming|coming soon') { $problems.Add("$url has pre-release wording") }
     if ($text -match 'cdn-cgi|__cf_email') { $problems.Add("$url has Cloudflare leftovers") }
     if (([regex]::Matches($text, [regex]::Escape('<p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>'))).Count -ne 1) { $problems.Add("$url footer wording") }
+    if ($text -match '<!-- RELEASE: (.*?) -->') { $problems.Add("$url before release: $($Matches[1])") }
     if ($text -match 'Designed by') { $problems.Add("$url has Designed by") }
     if ($text -notmatch '<meta name="color-scheme" content="light">') { $problems.Add("$url color-scheme is not light") }
     if ($text -notmatch 'src="/JS/theme-init\.js\?v=\d+"') { $problems.Add("$url lacks theme-init.js") }
@@ -96,6 +97,15 @@ foreach ($icon in $manifest.icons) {
     if (-not (Test-Path $file)) { $problems.Add("webmanifest missing $($icon.src)") }
 }
 
+# The search index must match the pages.
+if (Test-Path (Join-Path $Root 'search-index.json')) {
+    foreach ($entry in (Get-Content (Join-Path $Root 'search-index.json') -Raw | ConvertFrom-Json)) {
+        $path, $fragment = $entry.u -split '#', 2
+        if (-not $pages.ContainsKey($path) -or ($fragment -and $ids[$path] -cnotcontains $fragment)) { $problems.Add("search index leads nowhere: $($entry.u)") }
+    }
+}
+else { $problems.Add('search-index.json is missing') }
+
 # Sitemap
 [xml]$sitemap = [IO.File]::ReadAllText((Join-Path $Root 'sitemap.xml'))
 $locations = @($sitemap.urlset.url.loc)
@@ -108,7 +118,7 @@ if ($locations.Count -ne ($locations | Sort-Object -Unique).Count) { $problems.A
 $codes = @([regex]::Matches($pages['/support/codes/'], '/support/codes/(OFS-\d{4})/') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 if ($codes.Count -ne 28) { $problems.Add("code directory lists $($codes.Count) codes, expected 28") }
 foreach ($code in $codes) { if (-not $pages.ContainsKey("/support/codes/$code/")) { $problems.Add("no article for $code") } }
-foreach ($chapter in 'automation', 'editing-sequences', 'merging-sequences', 'text-insertion', 'attached-sequences', 'run-history', 'sequences-technical', 'planner', 'workspaces', 'vault', 'ai-assistant', 'insights', 'screenshot', 'workday-timer') {
+foreach ($chapter in 'automation', 'editing-sequences', 'merging-sequences', 'text-insertion', 'attached-sequences', 'run-history', 'sequences-technical', 'planner', 'workspaces', 'vault', 'ai-assistant', 'insights', 'screenshot', 'sharing-transfer', 'workday-timer') {
     if (-not $pages.ContainsKey("/guide/$chapter/")) { $problems.Add("missing chapter $chapter") }
     if ($pages['/guide/'] -notmatch "href=`"/guide/$chapter/`"") { $problems.Add("/guide/ does not link $chapter") }
 }

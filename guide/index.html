@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.offisen.app/guide/">
@@ -27,10 +27,22 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#demo">Try it</a>
+        <a href="/#pricing">Subscription</a>
+        <a href="/guide/" aria-current="page">User Guide</a>
+        <a href="/support/codes/">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
 
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
-    <span id="theme-icon" aria-hidden="true">🌙</span>
-  </button>
 
   <div class="container page-docs">
     <a href="/" class="back-link" aria-label="Go back to Offisen homepage">← Back to Offisen</a>
@@ -41,7 +53,7 @@
       <p class="subtitle">Install Offisen, find your way around, set it up the way you like, and let it repeat your routine tasks.</p>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="docs-layout">
       <nav class="docs-nav" aria-label="Guide contents">
         <strong>Contents</strong>
         <ul>
@@ -49,6 +61,7 @@
             <ul>
               <li><a href="#getting-started">Get started</a></li>
               <li><a href="#navigation">Find your way around</a></li>
+              <li><a href="#search">Search in Offisen</a></li>
               <li><a href="#personalize">Personalize Offisen</a></li>
               <li><a href="#shortcuts">Keyboard and accessibility</a></li>
               <li><a href="#account">Account and subscription</a></li>
@@ -75,11 +88,13 @@
           <li>Tools
             <ul>
               <li><a href="/guide/screenshot/">Screenshot</a></li>
+              <li><a href="/guide/sharing-transfer/">Sharing &amp; Transfer</a></li>
               <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
             </ul>
           </li>
         </ul>
       </nav>
+      <div class="docs-content">
 
       <section aria-labelledby="what-is-offisen">
         <h2 id="what-is-offisen">What Offisen does</h2>
@@ -106,13 +121,18 @@
         <p>Each card opens one section. The <strong>Today</strong> overview shows what concerns the current day. You can turn it off in the appearance settings.</p>
         <h3>Side panel</h3>
         <ul>
-          <li><strong>At the top:</strong> Home, followed by the main sections.</li>
+          <li><strong>At the top:</strong> Search and Home, followed by the main sections.</li>
           <li><strong>At the bottom:</strong> Settings, Help, More options and My account.</li>
           <li><strong>More options:</strong> refresh the subscription status, take a screenshot, open the Diagnostic center, see the version under About, or exit.</li>
         </ul>
         <p>Use the button in the panel header to collapse the panel to icons or expand it again. In a narrow window the panel is hidden; open it with the button at the top left.</p>
         <h3>Go back</h3>
         <p>Select <strong>Back</strong> or press <kbd>Alt</kbd> + <kbd>←</kbd>. If an operation is running, Offisen asks you to stop it before you switch sections.</p>
+      </section>
+
+      <section aria-labelledby="search-heading">
+        <h2 id="search-heading"><span id="search">Search in Offisen</span></h2>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd>, type what you need and choose a result. Typing errors do not matter. Search finds functions, settings and guides and takes you to the right place.</p>
       </section>
 
       <section aria-labelledby="personalize-heading">
@@ -236,11 +256,17 @@
           <li>Tools
             <ul>
               <li><a href="/guide/screenshot/">Screenshot</a>: capture the screen, a window or an area.</li>
+              <li><a href="/guide/sharing-transfer/">Sharing &amp; Transfer</a>: keep the same work on your devices, or move it to another computer.</li>
               <li><a href="/guide/workday-timer/">Workday &amp; Timer</a>: set a daily alarm and a countdown.</li>
             </ul>
           </li>
         </ul>
       </section>
+
+        <nav class="chapter-steps" aria-label="Previous and next chapter">
+          <a class="next" href="/guide/automation/"><small>Next</small>Automation</a>
+        </nav>
+      </div>
     </main>
 
     <footer>
@@ -249,7 +275,8 @@
     </footer>
   </div>
 
-  <script src="/JS/theme.js?v=2" defer></script>
+  <script src="/JS/theme.js?v=3" defer></script>
+  <script src="/JS/site.js?v=1" defer></script>
 
 </body>
 </html>

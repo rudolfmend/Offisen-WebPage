@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Offisen Gives You Time Back | Desktop Automation for Windows</title>
-  <meta name="description" content="Record clicks and typing in Windows applications, edit the steps and run them again without programming. Offisen 1.0.11.0 is available for Windows x64 through the Microsoft Store.">
+  <meta name="description" content="Record clicks and typing in Windows applications, edit the steps and run them again without programming. Offisen also brings reminders, workspaces, an encrypted vault and screenshots to your Windows PC.">
   <meta name="robots" content="index, follow">
   <meta name="business-profile-verification" content="HQC_48afFGGsSzkACEQRpNU6TC2Mk5A_UJO5GxI51tM">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; script-src-elem 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; font-src 'self' data:; object-src 'none'; base-uri 'self';">
@@ -37,11 +37,10 @@
   <meta name="msapplication-TileColor" content="#38bdf8">
   <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150x150.png">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
-  <link rel="stylesheet" href="/CSS/parallax.css?v=6">
-  <link rel="stylesheet" href="/CSS/header.css?v=2">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
+  <link rel="stylesheet" href="/CSS/home.css?v=1">
+  <link rel="stylesheet" href="/CSS/parallax.css?v=7">
   <link rel="preload" href="/assets/fonts/fira-sans-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/CSS/hero-font.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,270 +76,315 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
-    <span id="theme-icon" aria-hidden="true">🌙</span>
-  </button>
-  <div class="container homepage">
-    <!-- HEADER / HERO -->
-  <header>
-    <a href="/" class="site-logo" aria-label="Offisen homepage">
-      <img
-        class="logo-on-light"
-        src="/assets/Offisen-hero-trsp-bg-2048x2048.webp"
-        alt="Offisen logo"
-        width="220"
-        height="220"
-        decoding="async">
-      <img
-        class="logo-on-dark"
-        src="/assets/Offisen-hero-light-800x800.webp"
-        alt="Offisen logo"
-        width="220"
-        height="220"
-        loading="lazy"
-        decoding="async">
-    </a>
-    <nav class="section-nav" aria-label="Main navigation">
-      <a href="#why-offisen">Why Offisen</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Subscription</a>
-      <a href="#time-for-you">Time for you</a>
-      <a href="/guide/">User guide</a>
-    </nav>
-    <p class="eyebrow">Desktop automation for everyday work</p>
-    <h1>Offisen gives you time back.</h1>
-    <p class="subtitle">Record your clicks and typing in Windows applications, save them as a sequence and run them again. Edit the recorded steps when you need to. No programming required.</p>
-    <p class="header-cta"><a class="cta-button" href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">Get Offisen from Microsoft Store</a></p>
-    <p class="header-guide"><a class="guide-link" href="/guide/automation/#first-automation">See how it works <span aria-hidden="true">→</span></a></p>
-  </header>
-    <!-- MAIN CONTENT -->
-    <main id="main-content">
-      <!-- INTRO -->
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#demo">Try it</a>
+        <a href="#pricing">Subscription</a>
+        <a href="/guide/">User Guide</a>
+        <a href="/support/codes/">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
+  <main id="main-content" class="home">
+
+    <section class="hero container" aria-labelledby="hero-heading">
+      <p class="eyebrow">Desktop automation for everyday work</p>
+      <h1 id="hero-heading">Offisen gives you time back.</h1>
+      <p class="subtitle">Record your clicks and typing in Windows applications and run them again whenever you need. No programming required.</p>
+      <p class="hero-actions">
+        <a class="cta-button" href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">Get Offisen from Microsoft Store</a>
+        <a class="hero-link" href="#demo">Try it in your browser</a>
+      </p>
+      <p class="hero-note">For 64-bit Windows 10 and 11, in more than 60 languages</p>
+    </section>
+
+    <section id="demo" class="demo container" aria-labelledby="demo-heading">
+      <div class="section-head">
+        <h2 id="demo-heading">Show it once. Run it again.</h2>
+        <p class="demo-intro">Select REC, add one record to the customer list, then select STOP and PLAY.</p>
+        <p class="no-script">Record a task, adjust its steps and play it again as many times as you choose. The <a href="/guide/automation/#first-automation">step-by-step guide</a> shows how.</p>
+      </div>
+      <div class="demo-screen" data-demo>
+        <div class="demo-window demo-app">
+          <p class="demo-title">Customer list <span>sample application</span></p>
+          <form class="demo-form" autocomplete="off">
+            <label for="demo-name">Customer</label>
+            <input id="demo-name" type="text" maxlength="24" data-target="Customer">
+            <label for="demo-order">Order</label>
+            <input id="demo-order" type="text" maxlength="24" data-target="Order">
+            <button type="submit" data-target="Save record">Save record</button>
+          </form>
+          <div class="demo-records">
+            <p>Saved records: <strong data-count>0</strong></p>
+            <ul data-records></ul>
+          </div>
+        </div>
+        <div class="demo-window demo-offisen">
+          <p class="demo-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#automation"></use></svg> Offisen <span>simulation</span></p>
+          <div class="demo-controls">
+            <button type="button" class="rec" data-rec>REC</button>
+            <button type="button" class="play" data-play disabled>PLAY</button>
+            <button type="button" data-pause disabled>PAUSE</button>
+            <button type="button" data-stop disabled>STOP</button>
+            <label for="demo-repeat">Repeat</label>
+            <input id="demo-repeat" type="number" min="1" max="20" value="3" inputmode="numeric">
+          </div>
+          <p class="demo-status" role="status" data-status>Ready to record.</p>
+          <ol class="demo-steps" data-steps aria-label="Recorded steps"></ol>
+          <p class="demo-more">
+            <button type="button" data-wait disabled>Insert wait</button>
+            <button type="button" data-sample>Show me an example</button>
+          </p>
+        </div>
+        <svg class="demo-cursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 2 20 12 12.5 13.5 9 21Z"/></svg>
+      </div>
+      <p class="demo-note">This simulation runs only on this page. Nothing you type is saved or sent.</p>
+    </section>
+
+    <div class="container">
       <div class="reveal-scene">
         <div class="reveal-image" aria-hidden="true"></div>
-      <section id="why-offisen" aria-labelledby="intro-heading" class="hero">
-        <p class="hero-kicker">Show it once. Run it again.</p>
-        <h2 id="intro-heading">Less repetitive work. More attention for everything else.</h2>
-        <p>The same fields. The same clicks. After a while, staying focused gets harder, and small mistakes mean more work.</p>
-        <p>Offisen records your clicks and typing in Windows applications and saves them as a sequence you can use again. A tested sequence helps reduce missed steps and typing mistakes, leaving your attention for work that needs you.</p>
-      </section>
+        <section id="why-offisen" aria-labelledby="intro-heading" class="reveal-card">
+          <h2 id="intro-heading">Less repetitive work. More attention for everything else.</h2>
+          <p>The same fields. The same clicks. After a while, staying focused gets harder, and small mistakes mean more work.</p>
+          <p>A tested sequence helps reduce missed steps and typing mistakes, leaving your attention for work that needs you.</p>
+          <p>It works best when a routine starts from the same place and follows the same path. Applications differ, so test each routine in yours.</p>
+        </section>
       </div>
-      <!-- PLATFORM -->
-      <section aria-labelledby="platforms-heading" class="platforms">
-        <h2 id="platforms-heading">Built for Windows desktop work</h2>
-        <p class="section-intro">Offisen works with application windows, buttons, fields and dialogs, so you can start with the tools you already use. Applications differ, so test each routine in yours.</p>
-        <div class="platform-badges" >
-          <a class="platform-badge" href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener" aria-label="Get Offisen for Windows x64 from Microsoft Store (opens in new tab)">
-            <svg class="platform-icon" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-              <path d="M0 12.402l35.687-4.86.016 34.423-35.67.203zm35.67 33.529l.028 34.453L.028 75.48.026 45.7zm4.326-39.025L87.314 0v41.527l-47.318.376zm47.329 39.349l-.011 41.34-47.318-6.678-.066-34.739z"/>
-            </svg>
-            <div>
-              <div class="badge-title">Microsoft Store</div>
-              <div class="badge-subtitle">Offisen 1.0.11.0 for Windows x64</div>
-            </div>
-          </a>
+    </div>
+
+    <section id="features" class="container" aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading">One application for your working day</h2>
+        <p>Automation is the core. The tools around it keep your dates, files and passwords close at hand.</p>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Parts of Offisen">
+          <button type="button" role="tab" id="tab-automation" class="tab-automation" aria-controls="panel-automation" aria-selected="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#automation"></use></svg><span>Automation</span></button>
+          <button type="button" role="tab" id="tab-schedule" class="tab-schedule" aria-controls="panel-schedule" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#schedule"></use></svg><span>Schedule</span></button>
+          <button type="button" role="tab" id="tab-workspaces" class="tab-workspaces" aria-controls="panel-workspaces" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#workspaces"></use></svg><span>Workspaces</span></button>
+          <button type="button" role="tab" id="tab-vault" class="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#vault"></use></svg><span>Vault</span></button>
+          <button type="button" role="tab" id="tab-screenshot" class="tab-screenshot" aria-controls="panel-screenshot" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#screenshot"></use></svg><span>Screenshot</span></button>
+          <button type="button" role="tab" id="tab-sharing" class="tab-sharing" aria-controls="panel-sharing" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sharing"></use></svg><span>Sharing &amp; Transfer</span></button>
         </div>
-      </section>
-      <!-- VALUE -->
-      <section aria-labelledby="value-heading" class="value">
-        <h2 id="value-heading">Good for work you repeat the same way</h2>
-        <p class="section-intro">Offisen repeats the steps you recorded. It works best when a routine starts from the same place and follows the same path.</p>
-        <div class="value-grid">
-          <article class="value-card">
-            <h3>Familiar screens</h3>
-            <p>Go through the same menus, dialogs and buttons, such as the steps of a weekly export.</p>
-          </article>
-          <article class="value-card">
-            <h3>Fixed entries</h3>
-            <p>Fill in fields that get the same values each time, in the order you recorded.</p>
-          </article>
-          <article class="value-card">
-            <h3>Standard text</h3>
-            <p>Insert the same text at your current text cursor, in the document you are working on.</p>
-          </article>
+        <article class="panel tab-automation" id="panel-automation" aria-labelledby="tab-automation">
+          <div class="panel-text">
+            <h3><span class="panel-name">Automation: </span>Record once, adjust, run again</h3>
+            <p>Record clicks and typing in the applications you already use. Then correct a text, add a wait, repeat only some steps or join several sequences.</p>
+            <ul><li>Edit steps without recording everything again</li><li>Repeat a whole sequence or a block of steps</li><li>Attach steps that run only if their window is open</li></ul>
+            <p><a href="/guide/automation/">Automation guide</a></p>
+          </div>
+          <div class="mock">
+              <ol class="mock-steps">
+                <li><b>1</b><span>Click <em>New invoice</em></span></li>
+                <li class="is-block"><b>2</b><span>Type <em>Monthly service</em></span></li>
+                <li class="is-block"><b>3</b><span>Wait <em>1 second</em></span></li>
+                <li class="is-block"><b>4</b><span>Click <em>Save</em></span></li>
+              </ol>
+              <p class="mock-caption">Steps 2 to 4 repeat <strong>5×</strong></p>
+          </div>
+        </article>
+        <article class="panel tab-schedule" id="panel-schedule" aria-labelledby="tab-schedule">
+          <div class="panel-text">
+            <h3><span class="panel-name">Schedule: </span>Reminders and sequences at the right time</h3>
+            <p>Set a reminder that Windows shows at the time you choose, or let Offisen start a saved sequence by itself.</p>
+            <ul><li>Once, every day, every week or every month</li><li>A new schedule starts as a simulation, so you can check it first</li><li>Scheduled sequences run while Offisen is open and Windows is unlocked</li></ul>
+            <p><a href="/guide/planner/">Schedule guide</a></p>
+          </div>
+          <div class="mock">
+              <p class="mock-caption">Remind me to check the draft:</p>
+              <div class="mock-buttons" data-presets>
+                <button type="button" data-minutes="15">In 15 minutes</button>
+                <button type="button" data-minutes="60">In 1 hour</button>
+              </div>
+              <ul class="mock-list">
+                <li><span>Weekly export</span><small>Every Friday, 14:00</small></li>
+                <li data-reminder><span>Check the draft</span><small>Not set</small></li>
+              </ul>
+          </div>
+        </article>
+        <article class="panel tab-workspaces" id="panel-workspaces" aria-labelledby="tab-workspaces">
+          <div class="panel-text">
+            <h3><span class="panel-name">Workspaces: </span>Everything for one job in one place</h3>
+            <p>A workspace holds links to the folders and files that belong together. Your files stay where they are.</p>
+            <ul><li>Open a folder or a document with one click</li><li>Keep network drives and local files side by side</li><li>Deleting a workspace never deletes your files</li></ul>
+            <p><a href="/guide/workspaces/">Workspaces guide</a></p>
+          </div>
+          <div class="mock">
+              <p class="mock-title">Monthly closing</p>
+              <ul class="mock-list mock-files">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#folder"></use></svg><span>Invoices</span><small>Documents</small></li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"></use></svg><span>Bank statement.xlsx</span><small>Downloads</small></li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"></use></svg><span>Checklist.docx</span><small>Shared drive</small></li>
+              </ul>
+          </div>
+        </article>
+        <article class="panel tab-vault" id="panel-vault" aria-labelledby="tab-vault">
+          <div class="panel-text">
+            <h3><span class="panel-name">Vault: </span>Passwords, notes and files, encrypted on your PC</h3>
+            <p>The vault opens with your password and locks by itself. We never receive the password and cannot open the vault for you.</p>
+            <ul><li>Locks after a period of inactivity and before a sequence starts</li><li>A second password for particularly sensitive files</li><li>Encrypted backup and a recovery key</li></ul>
+            <p><a href="/guide/vault/">Vault guide</a></p>
+          </div>
+          <div class="mock">
+              <div class="mock-vault" data-vault>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#vault"></use></svg>
+                <p class="mock-title" data-vault-state>The vault is unlocked</p>
+                <ul class="mock-list" data-vault-items>
+                  <li><span>Company e-mail</span><small>•••••••••</small></li>
+                  <li><span>Contract.pdf</span><small>Encrypted copy</small></li>
+                </ul>
+                <div class="mock-buttons"><button type="button" data-vault-toggle>Lock vault</button></div>
+              </div>
+          </div>
+        </article>
+        <article class="panel tab-screenshot" id="panel-screenshot" aria-labelledby="tab-screenshot">
+          <div class="panel-text">
+            <h3><span class="panel-name">Screenshot: </span>Capture what matters</h3>
+            <p>Take a picture of the whole screen, one window or an area, check the preview and then save it.</p>
+            <ul><li>Nothing is written to disk until you save</li><li>Offisen can hide its own windows from the picture</li><li>Save straight to your open vault</li></ul>
+            <p><a href="/guide/screenshot/">Screenshot guide</a></p>
+          </div>
+          <div class="mock">
+              <div class="mock-buttons" data-shot-modes>
+                <button type="button" aria-pressed="false" data-mode="screen">Whole screen</button>
+                <button type="button" aria-pressed="true" data-mode="window">Window</button>
+                <button type="button" aria-pressed="false" data-mode="area">Area</button>
+              </div>
+              <div class="mock-shot" data-shot="window" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="frame"></i></div>
+          </div>
+        </article>
+        <article class="panel tab-sharing" id="panel-sharing" aria-labelledby="tab-sharing">
+          <div class="panel-text">
+            <h3><span class="panel-name">Sharing &amp; Transfer: </span>The same work on your devices</h3>
+            <p>Connect your devices through a folder you already have, such as Microsoft OneDrive or Google Drive. The contents are encrypted before they are written there.</p>
+            <ul><li>Off until you turn it on, without an Offisen account or server</li><li>Sequences, favorites, reminders and workspaces stay the same</li><li>Or move your work to another PC once, with one file</li></ul>
+            <p><a href="/guide/sharing-transfer/">Sharing &amp; Transfer guide</a></p>
+          </div>
+          <div class="mock">
+              <div class="mock-devices">
+                <div><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#device"></use></svg><label for="mock-sync">Desktop PC</label><input id="mock-sync" type="text" value="Weekly export" maxlength="28" autocomplete="off"></div>
+                <div class="mock-link"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#vault"></use></svg><small>encrypted</small></div>
+                <div><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#device"></use></svg><span>Laptop</span><output for="mock-sync" data-sync>Weekly export</output></div>
+              </div>
+              <p class="mock-caption">Rename the sequence on one device.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="time-saved" class="calculator container" aria-labelledby="time-heading">
+      <div>
+        <h2 id="time-heading">How much time is it for you?</h2>
+        <p>Think of one task you repeat and move the sliders.</p>
+        <div class="sliders" data-calculator>
+          <label for="calc-hand">By hand, it takes <output for="calc-hand" data-out="hand">6 minutes</output></label>
+          <input id="calc-hand" type="range" min="1" max="60" value="6">
+          <label for="calc-play">Offisen plays it in <output for="calc-play" data-out="play">2 minutes</output></label>
+          <input id="calc-play" type="range" min="1" max="60" value="2">
+          <label for="calc-times">You do it <output for="calc-times" data-out="times">10 times a week</output></label>
+          <input id="calc-times" type="range" min="1" max="100" value="10">
         </div>
-      </section>
-      <!-- HOW IT WORKS -->
-      <section id="how-it-works" aria-labelledby="how-it-works-heading" class="how-it-works">
-        <h2 id="how-it-works-heading">How Offisen works</h2>
-        <p class="section-intro">From a familiar task to a reusable sequence in three steps, with no programming.</p>
-        <div class="how-steps">
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>Record the task</h3>
-            <p>Select REC and perform the routine in your desktop application as you normally would.</p>
-          </article>
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">2</span>
-            <h3>Edit and save the sequence</h3>
-            <p>Give it a clear name, and correct text or waits if something needs to change.</p>
-          </article>
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">3</span>
-            <h3>Prepare and play it again</h3>
-            <p>Return the target application to the starting state and select PLAY. Repeat it as many times as you choose.</p>
-          </article>
-        </div>
-        <p class="guide-prompt"><a class="guide-link" href="/guide/automation/#first-automation">Follow the step-by-step guide <span aria-hidden="true">→</span></a></p>
-      </section>
-      <!-- FEATURES -->
-      <section id="features" aria-labelledby="features-heading" class="features">
-        <h2 id="features-heading">Change and combine what you recorded</h2>
-        <div class="features-grid" >
-          <article class="feature">
-            <h3>Edit recorded steps</h3>
-            <p>Change typed text and waits, reorder or delete steps, or insert a new recording, without recording everything again.</p>
-            <p><a href="/guide/editing-sequences/">Edit a sequence</a></p>
-          </article>
-          <article class="feature">
-            <h3>Merge saved sequences</h3>
-            <p>Combine sequences into a new one that runs them in order. Your originals stay unchanged.</p>
-            <p><a href="/guide/merging-sequences/">Merge sequences</a></p>
-          </article>
-          <article class="feature">
-            <h3>Attach an optional copy</h3>
-            <p>Add a copy of a saved sequence that runs only if its window is open.</p>
-            <p><a href="/guide/attached-sequences/">Attached sequences</a></p>
-          </article>
-          <article class="feature">
-            <h3>See how recent runs ended</h3>
-            <p>In Offisen 1.0.11.0, Run History keeps the 50 most recent started playback sessions, with results and details. Attempts that never start create no entry.</p>
-            <p><a href="/guide/run-history/">Run History</a></p>
-          </article>
-          <article class="feature">
-            <h3>Choose where text goes</h3>
-            <p>Type in the recorded place, or at the text cursor you are using now.</p>
-            <p><a href="/guide/text-insertion/">Text insertion</a></p>
-          </article>
-          <article class="feature">
-            <h3>Stored on your device</h3>
-            <p>Your sequences and settings are stored locally. Offisen goes online for Microsoft Store subscription checks, and for optional diagnostic counts only when you confirm sending them.</p>
-            <p><a href="/privacy-policy/">Privacy Policy</a></p>
-          </article>
-        </div>
-      </section>
-      <!-- EXAMPLE -->
-      <section id="example" aria-labelledby="example-heading" class="how-it-works">
-        <h2 id="example-heading">Example: one optional step</h2>
-        <p class="section-intro">You sometimes keep a notes application open, and sometimes not.</p>
-        <div class="how-steps">
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>Main steps run</h3>
-            <p>The main sequence fills in a form in your accounting application.</p>
-          </article>
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">2</span>
-            <h3>Offisen checks one window</h3>
-            <p>If the right notes window is open, the attached sequence adds a note. If that window is not open, the attached sequence is skipped.</p>
-          </article>
-          <article class="how-step">
-            <span class="step-number" aria-hidden="true">3</span>
-            <h3>Main steps continue</h3>
-            <p>The main sequence goes back to the accounting application and finishes its work.</p>
-          </article>
-        </div>
-        <p class="section-note">A missing window is a normal skip. It is different when several windows fit, when the check itself fails, or when the window closes during the attached sequence: Offisen then stops the run instead of guessing. The check covers only whether that window is open, so Offisen does not evaluate other conditions or adapt to changes in an application.</p>
-      </section>
-      <!-- CONTROL -->
-      <section id="control" aria-labelledby="control-heading" class="features">
-        <h2 id="control-heading">You stay in control of playback</h2>
-        <div class="features-grid" >
-          <article class="feature">
-            <h3>Pause, resume or stop</h3>
-            <p>Pause a run, resume it when you are ready, or stop it whenever plans change.</p>
-          </article>
-          <article class="feature">
-            <h3>Check the results</h3>
-            <p>Run History shows which runs succeeded, failed or were stopped, so you know where to look.</p>
-          </article>
-          <article class="feature">
-            <h3>Target safety checks</h3>
-            <p>Offisen checks its target windows and stops when it cannot identify one safely, to avoid sending input to the wrong place. Some steps may already have run by then.</p>
-          </article>
-          <article class="feature">
-            <h3>Watch the first run</h3>
-            <p>Observe the first run of every new or edited sequence, and test it with data that is safe to change.</p>
-          </article>
-        </div>
-      </section>
-      <!-- PRICING -->
-      <section id="pricing" aria-labelledby="pricing-heading" class="value">
-        <h2 id="pricing-heading">Subscription</h2>
-        <p class="section-intro">Offisen is free to download, but it is not a permanently free app. Recording and playback require an active monthly Microsoft Store subscription. Without one, you can still view your saved sequences.</p>
-        <div class="value-grid">
-          <article class="value-card">
-            <h3>Free first month for eligible accounts</h3>
-            <p>Eligibility depends on your Microsoft Store account and the current offer. Check the terms shown in the Store before you confirm.</p>
-          </article>
-          <article class="value-card">
-            <h3>Monthly renewal</h3>
-            <p>If you start an eligible free month, the subscription renews automatically when it ends. Microsoft Store shows the price for your region before you confirm.</p>
-          </article>
-          <article class="value-card">
-            <h3>Cancel any time</h3>
-            <p>Manage or cancel your subscription in your <a href="https://account.microsoft.com/services" target="_blank" rel="noopener">Microsoft account (opens in new tab)</a>. Check the billing date shown for your subscription.</p>
-          </article>
-        </div>
-      </section>
-      <!-- TIME FOR YOU -->
+      </div>
+      <div class="calc-result">
+        <p>You could get back about</p>
+        <p class="calc-number" data-result>31 hours</p>
+        <p data-result-note>a year</p>
+        <small>An estimate from your numbers for 46 working weeks. In Offisen, <a href="/guide/insights/">Insights</a> estimates it from your real runs.</small>
+      </div>
+    </section>
+
+    <section id="control" class="container" aria-labelledby="control-heading">
+      <div class="section-head">
+        <h2 id="control-heading">You stay in control</h2>
+      </div>
+      <dl class="control-list">
+        <div><dt>Pause or stop at any time</dt><dd>Hold <kbd>Esc</kbd> for one second and playback stops. Steps that already ran are not undone.</dd></div>
+        <div><dt>Checks before every action</dt><dd>Offisen checks the target window and stops when it cannot identify it safely.</dd></div>
+        <div><dt>A record of every run</dt><dd>Run History shows which recent runs succeeded, failed or were stopped, and why.</dd></div>
+        <div><dt>Watch the first run</dt><dd>Try every new or edited sequence with data that is safe to change.</dd></div>
+      </dl>
+    </section>
+
+    <section id="pricing" class="pricing container" aria-labelledby="pricing-heading">
+      <div>
+        <h2 id="pricing-heading">Try it free for a month</h2>
+        <p>Offisen is free to download. Recording and playback need a monthly subscription, which you buy and manage in Microsoft Store. Eligible accounts get the first month free.</p>
+        <p><a class="cta-button" href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">See the offer in Microsoft Store</a></p>
+      </div>
+      <ul>
+        <li>The Store shows the price for your region before you confirm.</li>
+        <li>Eligibility for the free month depends on your account and the current offer.</li>
+        <li>The subscription renews every month, also after the free month ends.</li>
+        <li>You can cancel it in your <a href="https://account.microsoft.com/services" target="_blank" rel="noopener">Microsoft account</a>.</li>
+      </ul>
+    </section>
+
+    <section id="questions" class="faq container" aria-labelledby="questions-heading">
+      <h2 id="questions-heading">Questions and answers</h2>
+      <div>
+        <details><summary>Do I need to know programming?</summary><p>No. You record your work with the mouse and keyboard, and edit the recorded steps in a list.</p></details>
+        <details><summary>Where is my data stored?</summary><p>On your PC. Sequences, reminders, workspaces and the vault are files on your device. If you turn on sharing between your devices, Offisen writes encrypted files to the folder you choose. Offisen goes online for Microsoft Store subscription checks, and for optional diagnostic counts only when you confirm sending them.</p></details>
+        <details><summary>What happens when an application changes?</summary><p>Offisen checks the target before it clicks or types, and stops when it cannot identify it safely. Some steps may already have run by then. If the change is permanent, edit the sequence or record it again.</p></details>
+        <details><summary>Does Offisen record my passwords?</summary><p>Recording of passwords is off by default, and Offisen leaves out text typed into fields it recognizes as password fields. Some applications do not mark these fields correctly, so sign in first and start recording afterwards.</p></details>
+        <details><summary>What if I forget the vault password?</summary><p>Use the recovery key you created with the vault. If you lose both the password and the key, nobody can recover the contents, including us.</p></details>
+        <details><summary>Can I use Offisen without a subscription?</summary><p>You can view your saved sequences and open a vault you already have. Recording, playback and adding to the vault need an active subscription.</p></details>
+      </div>
+    </section>
+
+    <div class="container">
       <section id="time-for-you" aria-labelledby="time-for-you-heading" class="time-for-you">
         <h2 id="time-for-you-heading">A little time for yourself.</h2>
-        <p>Record your routine once and let Offisen repeat it as many times as you choose.</p>
-        <p>While it handles the familiar steps, stretch, have some water, or take a moment to breathe.</p>
-        <p class="time-for-you-closing">What you do with the time you save is up to you.<br>Maybe all anyone notices is your smile.</p>
+        <p>While Offisen handles the familiar steps, stretch, have some water, or take a moment to breathe.</p>
+        <p>What you do with the time you save is up to you.<br>Maybe all anyone notices is your smile.</p>
       </section>
-      <!-- CTA -->
-      <section aria-labelledby="cta-heading" class="cta cta-scene">
+
+      <section aria-labelledby="cta-heading" class="cta-scene">
         <div class="cta-scene-image" aria-hidden="true">
           <img class="cta-on-light" src="/assets/offisen-cta-light-3840x2161.webp" alt="" width="3840" height="2161" loading="lazy" decoding="async">
           <img class="cta-on-dark" src="/assets/offisen-cta-dark-3840x2161.webp" alt="" width="3840" height="2161" loading="lazy" decoding="async">
         </div>
         <div class="cta-scene-content">
           <h2 id="cta-heading">Do it once. Let Offisen repeat it.</h2>
-          <p>Offisen version 1.0.11.0 is available for Windows x64 through the Microsoft Store.</p>
-          <p>A free first month may be available depending on your Microsoft Store account and the current offer.</p>
+          <p>Start with one short task you know by heart.</p>
           <a class="cta-button" href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">Get Offisen from Microsoft Store</a>
         </div>
       </section>
-    </main>
-    <!-- FOOTER -->
-    <footer>
-      <nav aria-label="Footer navigation">
-        <div class="footer-content">
-          <div class="footer-section">
-            <h4>Offisen</h4>
-            <p>Desktop automation that gives you time back.</p>
-          </div>
-          <div class="footer-section">
-            <h4>Contact</h4>
-            <p><a href="mailto:info@offisen.app">info@offisen.app</a></p>
-          </div>
-          <div class="footer-section">
-            <h4>Resources</h4>
-            <p><a href="/guide/">User Guide</a></p>
-            <p><a href="/support/codes/">Diagnostic codes</a></p>
-            <p><a href="/support/optional-diagnostics/">Optional diagnostic data</a></p>
-            <p><a href="https://github.com/rudolfmend" target="_blank" rel="noopener" aria-label="Visit our GitHub profile (opens in new tab)">GitHub</a></p>
-            <p><a href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">Microsoft Store</a></p>
-          </div>
-          <div class="footer-section">
-            <h4>Legal</h4>
-            <p><a href="/privacy-policy" aria-label="Read our Privacy Policy">Privacy Policy</a></p>
-          </div>
-        </div>
-      </nav>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+    </div>
+  </main>
+
+  <footer class="container">
+    <nav class="footer-content" aria-label="Footer navigation">
+      <div>
+        <h2>Help</h2>
+        <p><a href="/guide/">User Guide</a></p>
+        <p><a href="/support/codes/">Diagnostic codes</a></p>
+        <p><a href="/support/optional-diagnostics/">Optional diagnostic data</a></p>
       </div>
-    </footer>
-  </div>
-  <script src="/JS/theme.js?v=2" defer></script>
+      <div>
+        <h2>Offisen</h2>
+        <p><a href="https://apps.microsoft.com/detail/9NQ13MNJ5KTF" target="_blank" rel="noopener">Microsoft Store</a></p>
+        <p><a href="https://github.com/rudolfmend" target="_blank" rel="noopener">GitHub</a></p>
+        <p><a href="/privacy-policy/">Privacy Policy</a></p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:info@offisen.app">info@offisen.app</a></p>
+      </div>
+    </nav>
+    <p>&copy; 2026 Rudolf Mendzezof. All rights reserved.</p>
+  </footer>
+
+  <script src="/JS/theme.js?v=3" defer></script>
+  <script src="/JS/site.js?v=1" defer></script>
+  <script src="/JS/home.js?v=1" defer></script>
   <script src="/JS/parallax.js?v=5" defer></script>
-
   <script src="/JS/store-campaign.js?v=1" defer></script>
-
 </body>
 </html>
-

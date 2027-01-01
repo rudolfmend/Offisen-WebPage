@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.offisen.app/guide/planner/">
@@ -27,10 +27,22 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#demo">Try it</a>
+        <a href="/#pricing">Subscription</a>
+        <a href="/guide/" aria-current="true">User Guide</a>
+        <a href="/support/codes/">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
 
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
-    <span id="theme-icon" aria-hidden="true">🌙</span>
-  </button>
 
   <div class="container page-docs">
     <a href="/guide/" class="back-link" aria-label="Go back to the User Guide">← User Guide</a>
@@ -41,7 +53,7 @@
       <p class="subtitle">Set reminders and let Offisen play saved sequences at the time you choose.</p>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="docs-layout">
       <nav class="docs-nav" aria-label="Guide chapters">
         <strong>Guide chapters</strong>
         <ul>
@@ -64,11 +76,13 @@
           <li>Tools
             <ul>
               <li><a href="/guide/screenshot/">Screenshot</a></li>
+              <li><a href="/guide/sharing-transfer/">Sharing &amp; Transfer</a></li>
               <li><a href="/guide/workday-timer/">Workday &amp; Timer</a></li>
             </ul>
           </li>
         </ul>
       </nav>
+      <div class="docs-content">
 
       <section class="support-summary" aria-labelledby="what-it-is-for-heading">
         <h2 id="what-it-is-for-heading">What it is for</h2>
@@ -127,7 +141,7 @@
         <p>Play the sequence several times in Automation first and make sure it works reliably.</p>
         <ol>
           <li>In <strong>Settings → Schedule</strong>, turn on <strong>Allow scheduled sequences</strong>.</li>
-          <li>In Schedule, select <strong>New scheduled sequence</strong> and choose a saved sequence.</li>
+          <li>In Schedule, select <strong>New scheduled sequence</strong> and choose a saved sequence from the list. Type a part of its name to narrow the list.</li>
           <li>Set the time and repetition the same way as for a reminder.</li>
           <li>Select <strong>Save</strong>. Saving approves the sequence as it is now.</li>
         </ol>
@@ -175,6 +189,12 @@
           </table>
         </div>
       </section>
+
+        <nav class="chapter-steps" aria-label="Previous and next chapter">
+          <a href="/guide/sequences-technical/"><small>Previous</small>Technical guide</a>
+          <a class="next" href="/guide/workspaces/"><small>Next</small>Workspaces</a>
+        </nav>
+      </div>
     </main>
 
     <footer>
@@ -183,6 +203,7 @@
     </footer>
   </div>
 
-  <script src="/JS/theme.js?v=2" defer></script>
+  <script src="/JS/theme.js?v=3" defer></script>
+  <script src="/JS/site.js?v=1" defer></script>
 </body>
 </html>

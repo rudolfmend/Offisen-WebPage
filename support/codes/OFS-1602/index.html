@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.offisen.app/support/codes/OFS-1602/">
@@ -27,10 +27,22 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#demo">Try it</a>
+        <a href="/#pricing">Subscription</a>
+        <a href="/guide/">User Guide</a>
+        <a href="/support/codes/" aria-current="true">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
 
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
-    <span id="theme-icon" aria-hidden="true">🌙</span>
-  </button>
 
   <div class="container page-docs">
     <a href="/support/codes/" class="back-link" aria-label="Go back to all diagnostic codes">← All diagnostic codes</a>
@@ -104,6 +116,7 @@
     </footer>
   </div>
 
-  <script src="/JS/theme.js?v=2" defer></script>
+  <script src="/JS/theme.js?v=3" defer></script>
+  <script src="/JS/site.js?v=1" defer></script>
 </body>
 </html>

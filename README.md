@@ -4,6 +4,15 @@ Landing page for the Offisen - OfficeTech platform.
 
 https://offisen.app
 
+## Working on the website
+
+Static HTML, CSS and JavaScript without a build step or third-party libraries. Comments in the files say what each part does.
+
+- `CSS/style.css`, `JS/site.js`: every page (site bar, search, guide layout). `CSS/home.css`, `JS/home.js`: the home page with the recording demo and the calculator.
+- After any change of text in the guide, support or privacy pages run `pwsh -File tools/build-search-index.ps1`, then `pwsh -File tools/check-site.ps1 -Root .`.
+- A comment `<!-- RELEASE: ... -->` marks what must be decided before the pages go live. The check fails while one is left.
+- After a change of a CSS or JavaScript file raise its `?v=` number on all pages.
+
 ## Preparing an article from OMA
 
 The site uses static HTML. The [article template](tools/article-templates/article.html) and [tutorial index template](tools/article-templates/tutorial-index.html) live under `tools/`, which the existing release packager excludes from public files.

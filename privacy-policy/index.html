@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="/JS/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="/CSS/style.css?v=13">
+  <link rel="stylesheet" href="/CSS/style.css?v=14">
 
   <title>Privacy Policy – Offisen</title>
   <meta name="description" content="Privacy Policy for Offisen desktop automation application">
@@ -37,11 +37,23 @@
 </head>
 <body>
 
-  <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
-    <span id="theme-icon" aria-hidden="true">🌙</span>
-  </button>
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="/" aria-label="Offisen homepage"><img src="/assets/Offisen-logo-bright-star.webp" alt="" width="38" height="38">Offisen</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#demo">Try it</a>
+        <a href="/#pricing">Subscription</a>
+        <a href="/guide/">User Guide</a>
+        <a href="/support/codes/">Support</a>
+      </nav>
+      <button type="button" class="bar-button search-open" aria-label="Search"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
+      <button type="button" class="bar-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
+      <button type="button" class="bar-button menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
+    </div>
+  </div>
 
     <div class="container page-privacy">
 
@@ -50,6 +62,7 @@
       <header role="banner">
         <h1>Privacy Policy</h1>
         <p class="effective-date">Effective date: <time datetime="2026-11-03">November 3, 2026</time></p>
+        <!-- RELEASE: set the effective date of this version, then remove this line. -->
       </header>
 
       <main id="main-content" role="main">
@@ -71,7 +84,10 @@
         <section aria-labelledby="data-storage-heading">
           <h2 id="data-storage-heading">3. Data Storage and Security</h2>
           <p>Offisen stores automated workflows, settings, and related operational data locally on your device. Saved workflows remain available for future use until you delete them. Deleting a workflow does not delete any backup or shared copies.</p>
+          <p>Reminders, scheduled workflows and workspaces are also stored locally. A workspace holds links to your files and folders, not copies of them. Screenshots are taken only when you ask for one. Nothing is written to disk until you save the screenshot; Offisen then stores it in the folder shown, by default Pictures\Offisen, or in your open vault. Offisen does not send screenshots anywhere, but a service that synchronizes your Pictures folder, such as Microsoft OneDrive, may upload them.</p>
           <p>Access to locally stored data depends on your device’s security and the permissions associated with your user account. Offisen does not itself encrypt workflow files, and their contents may be readable outside the application.</p>
+          <p>Two features work differently: files exchanged through sharing between your devices are encrypted (see <a href="#sharing-devices">section 6</a>), and items in the vault are encrypted with your vault password. An export file created with Export data is not encrypted.</p>
+          <p>The vault stores passwords, notes and files encrypted on your device. We do not receive your vault password or recovery key and cannot recover the contents without them. The vault cannot protect its contents from a compromised device or from someone who knows your password. When you copy an item from the vault, it is placed on the Windows clipboard, where other applications can read it.</p>
           <p>If your workflows contain confidential information, protect your device and all copies of these files against unauthorized access.</p>
         </section>
 
@@ -116,6 +132,13 @@
           <p>You can manage and delete your automated workflows within the application. You can also copy locally stored files for backup purposes or remove them from your device. You can change your choices for optional features in settings.</p>
           <p>You decide whether to share workflow files or materials for support. Before sharing, check for personal information, passwords, or other confidential information, including information about other people. Share only information you are authorized to disclose.</p>
           <p>If you place files in cloud storage or a synchronized folder, or send them through a third-party service, that provider’s policies also apply to those copies. Deleting the original file in Offisen does not delete copies held in backups, by external services, or by recipients.</p>
+          <h3 id="sharing-devices">Sharing between your own devices</h3>
+          <p>This feature is off until you turn it on. Offisen then keeps your workflows, favorites, reminders and workspaces the same on the devices you connect. It has no Offisen server and no Offisen account: devices exchange files through a folder you choose, for example in Microsoft OneDrive or Google Drive. The contents of these files, including names of workflows and devices, are encrypted before they are written there. The storage provider can still see the folder, the number, size and time of the files, and random identifiers. Anyone who has both access to the folder and your sharing code can read the shared contents. The code is stored protected on each connected device. Scheduled workflows and the vault are not shared.</p>
+          <p>Turning sharing off keeps your work on each device and does not delete the files in the shared folder; you can delete that folder yourself. An item deleted on one device is set aside on the other devices for 30 days.</p>
+          <h3>Export and import</h3>
+          <p>An export file contains your workflows, favorites, reminders, scheduled workflows, workspaces and selected settings and is not encrypted. It does not contain the vault. It may include passwords recorded in workflows. Offisen saves it only where you choose. Delete it after the transfer.</p>
+          <h3>Search</h3>
+          <p>Search in Offisen works on your device. The text you search for is not stored or sent.</p>
         </section>
 
         <section aria-labelledby="website-heading">
@@ -149,7 +172,8 @@
       </footer>
     </div>
 
-    <script src="/JS/theme.js?v=2" defer></script>
+    <script src="/JS/theme.js?v=3" defer></script>
+    <script src="/JS/site.js?v=1" defer></script>
 
   
 </body>
